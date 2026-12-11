@@ -37,4 +37,8 @@ TimeBridge 是一款面向 Windows 98 SE 的原生网页阅读浏览器。它用
 | [`demo/`](demo/) | 本地样页、页面包和构建期资源工具 |
 | [`tests/`](tests/) | 单元测试、交互回归和 Win98 验收样张 |
 
-详见 [开发进度](PROGRESS.md)、[后续架构](ARCHITECTURE-NEXT.md) 和 [视频设计](TimeBridge-Video-Design.md)。第三方库与字体的许可随相应文件保留；第一方代码尚未附单独的许可证。
+详见 [开发进度](PROGRESS.md)、[后续架构](ARCHITECTURE-NEXT.md) 和 [视频设计](TimeBridge-Video-Design.md)。
+
+## 许可证
+
+本仓库有权授权的原创部分采用 [MIT 许可证](LICENSE)。来自 TimeBridge-AI 的 GPL 移植代码、第三方库及字体仍遵循原许可，详见[许可范围与第三方声明](THIRD_PARTY_NOTICES.md)。标准浏览器 EXE 链接了 GPL 代码，不是纯 MIT 发行物。
