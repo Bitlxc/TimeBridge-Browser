@@ -41,4 +41,4 @@ TimeBridge 是一款面向 Windows 98 SE 的原生网页阅读浏览器。它用
 
 ## 许可证
 
-本仓库有权授权的原创部分采用 [MIT 许可证](LICENSE)。来自 TimeBridge-AI 的 GPL 移植代码、第三方库及字体仍遵循原许可，详见[许可范围与第三方声明](THIRD_PARTY_NOTICES.md)。标准浏览器 EXE 链接了 GPL 代码，不是纯 MIT 发行物。
+TimeBridge Browser 的原创代码采用 [GNU GPL v3（GPL-3.0-only）](LICENSE)。移植代码、第三方库和字体保留各自的许可证与声明，详见[许可范围与第三方声明](THIRD_PARTY_NOTICES.md)。分发浏览器 EXE 时，请一并按 GPLv3 提供对应源码和许可声明。
