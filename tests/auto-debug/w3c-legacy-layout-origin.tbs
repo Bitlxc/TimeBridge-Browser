@@ -1,0 +1,14 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/TR/1998/REC-CSS2-19980512/visuren.html
+WAIT COMPLETE 85000
+LOG w3c-origin
+JUMP "In a document like this:"
+ASSERT_VISIBLE "In a document like this:"
+SHOT diagram
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "In a document like this:"
+SHOT returned
+EXIT

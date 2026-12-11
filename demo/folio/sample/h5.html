@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>实时赛况</title></head>
+<body><article><h1>校园足球友谊赛</h1><p>主队　北岸　　客队　南山</p>
+<h2 id="score">正在连接比分台</h2><p>下半场进行中</p><img src="teams.png" alt="北岸和南山队徽">
+<h2>比赛记录</h2><p>上半场，北岸率先取得进球。</p><p>下半场，南山加强前场逼抢。</p>
+<p>球场　南区运动场</p><a href="article.html">打开阅读样张</a></article>
+<script>
+function connect() {
+  const endpoint = new URL('score-stream', location.href);
+  endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const socket = new WebSocket(endpoint);
+  socket.onmessage = ({data}) => {
+    const {home, away} = JSON.parse(data);
+    document.querySelector('#score').textContent = `北岸　${home} : ${away}　南山`;
+  };
+  socket.onclose = () => setTimeout(connect, 2000);
+}
+connect();
+</script></body></html>

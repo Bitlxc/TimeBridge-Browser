@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Repository width constraints</title>
+<style>
+.layout {display:flex; width:337px; gap:17px; margin:auto; font-size:16px; line-height:25px}
+.directory {flex:0 2 240px; min-width:0}
+.files {flex:0 1 160px; min-width:0}
+.fixed {flex-shrink:0}
+.minimum {min-width:200px}
+.overwide {min-width:170px}
+.grows {flex:1; min-width:0}
+.cap {max-width:120px}
+.auto-min {min-width:auto}
+</style></head><body>
+<header>Repository width constraints</header>
+<div class="layout"><aside class="directory">Shrinking directory</aside><main class="files">
+<div>Shrinking files</div><img src="local-half.png" style="width:50%">
+<div><a href="local-article-next.html">Open release notes</a></div></main></div>
+<div class="layout"><aside class="directory minimum">Minimum directory</aside><main class="files">Minimum files</main></div>
+<div class="layout"><aside class="directory fixed">Fixed directory</aside><main class="files">Flexible files</main></div>
+<div class="layout"><aside class="grows cap">Capped directory</aside><main class="grows">Growing files</main></div>
+<div class="layout"><aside class="directory minimum">Overwide directory</aside><main class="files overwide">Overwide files</main></div>
+<div class="layout"><aside class="directory auto-min"><div>Automatic directory</div></aside><main class="files auto-min">Automatic files</main></div>
+<div class="layout"><aside class="directory auto-min"><div>MMMMMMMMMMMMMMM</div><div>Measured directory</div></aside><main class="files auto-min">Measured files</main></div>
+<div class="layout"><aside class="directory auto-min"><div>MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</div><div>Long word directory</div></aside><main class="files auto-min">Long word files</main></div>
+<div class="layout"><aside class="directory auto-min">&#65288;&#30446;&#24405;&#65289;&#25991;&#20214;&#12290;<div>Chinese directory</div></aside><main class="files auto-min">Chinese files</main></div>
+<div class="layout"><aside class="directory auto-min">Fallback directory a&#769;</aside><main class="files auto-min">Unsupported text fallback</main></div>
+<footer>End of width constraints.</footer></body></html>

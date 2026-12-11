@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT disclosure-visible
+OPEN https://wpt.live/html/semantics/interactive-elements/the-details-element/details-keyboard-activation.html
+WAIT FIRST_PAINT 55000
+LOG details-first
+WAIT COMPLETE 70000
+ASSERT_VISIBLE "Activate me with the"
+ASSERT_ABSENT "Summary"
+SHOT collapsed
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Activate me with the"
+ASSERT_ABSENT "Summary"
+SHOT returned
+EXIT

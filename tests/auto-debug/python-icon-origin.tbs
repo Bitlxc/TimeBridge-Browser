@@ -1,0 +1,12 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.python.org/3.14/_static/py.svg
+WAIT FIRST_PAINT 45000
+WAIT COMPLETE 70000
+LOG python-icon-ready
+SHOT python-icon
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT

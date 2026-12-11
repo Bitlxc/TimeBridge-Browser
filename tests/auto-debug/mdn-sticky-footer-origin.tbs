@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT mdn-sticky-footer-failure
+OPEN https://mdn.github.io/css-examples/css-cookbook/sticky-footer--download.html
+WAIT FIRST_PAINT 55000
+LOG mdn-sticky-footer
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "This is the header"
+ASSERT_VISIBLE "Main page content here"
+ASSERT_VISIBLE "Sticky footer"
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "This is the header"
+ASSERT_VISIBLE "Main page content here"
+ASSERT_VISIBLE "Sticky footer"
+SHOT returned
+EXIT

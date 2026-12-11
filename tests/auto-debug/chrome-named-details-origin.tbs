@@ -1,0 +1,20 @@
+TBDEBUG 1
+ON_FAILURE_SHOT accordion-failure
+OPEN https://cdpn.io/pen/debug/BaMbKyM
+WAIT FIRST_PAINT 55000
+LOG accordion-first
+WAIT COMPLETE 65000
+ASSERT_TEXT "An evergreen CSS course"
+ASSERT_ABSENT "Everything displayed by CSS is a box"
+CLICK_TEXT "Box Model"
+WAIT COMPLETE 25000
+ASSERT_ABSENT "An evergreen CSS course"
+ASSERT_VISIBLE "Everything displayed by CSS is a box"
+SHOT switched
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_ABSENT "An evergreen CSS course"
+ASSERT_VISIBLE "Everything displayed by CSS is a box"
+SHOT returned
+EXIT

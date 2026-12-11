@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 F：几何极简型（淡雅配色）</title>
+    <style>
+        :root {
+            color-scheme: light;
+            /* 淡雅配色 - 低饱和度 */
+            --point: #7A8B99;          /* 灰蓝点 - 克制的强调 */
+            --point-active: #5D7A8C;   /* 深灰蓝 - 激活状态 */
+            --line: #DDE1E6;           /* 淡灰线 - 轻柔分隔 */
+            --line-active: #4A5568;    /* 深灰线 - 激活 */
+            --surface-bg: #FAFBFC;     /* 微灰白面 - 柔和背景 */
+            --surface-fg: #F4F6F8;     /* 浅灰面 - 次要区域 */
+            --surface-hover: #EEF1F4;  /* 悬停面 */
+            --text: #3A4149;           /* 深灰文字 */
+            --text-dim: #8A93A0;       /* 次要文字 */
+            --accent-green: #90A8A4;   /* 灰绿 - 安全标识 */
+            --accent-amber: #B8A992;   /* 灰琥珀 - 警告 */
+            --accent-rose: #B39B9B;    /* 灰玫瑰 - 错误 */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--surface-bg);
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* === 顶部区域（面 + 线） === */
+        .top-surface {
+            height: 48px;
+            background: var(--surface-bg);
+            border-bottom: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+        }
+
+        /* Logo - 点的组合 */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point);
+            border-radius: 50%;
+        }
+
+        .dot:nth-child(2) {
+            width: 8px;
+            height: 8px;
+        }
+
+        .dot:nth-child(3) {
+            width: 6px;
+            height: 6px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        /* 导航 - 线性按钮 */
+        .nav-line {
+            display: flex;
+            gap: 1px;
+            background: var(--line);
+            padding: 1px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 32px;
+            background: var(--surface-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--text);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-hover);
+        }
+
+        .nav-btn:active {
+            background: var(--point);
+            color: var(--surface-bg);
+        }
+
+        /* 地址栏 - 线框 + 面 */
+        .address-surface {
+            flex: 1;
+            height: 36px;
+            background: var(--surface-bg);
+            border: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+            transition: border-color 0.25s;
+        }
+
+        .address-surface:hover {
+            border-color: #C5CACD;
+        }
+
+        .address-surface:focus-within {
+            border-color: var(--point-active);
+        }
+
+        .security-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+        }
+
+        .address-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+        }
+
+        /* 操作点 */
+        .action-dots {
+            display: flex;
+            gap: 16px;
+        }
+
+        .action-dot {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .action-dot::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            transition: all 0.25s;
+        }
+
+        .action-dot:hover::before {
+            background: var(--point-active);
+            width: 10px;
+            height: 10px;
+        }
+
+        /* === 标签栏（线性分割） === */
+        .tab-line {
+            height: 40px;
+            background: var(--surface-fg);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: stretch;
+            padding: 0 20px;
+        }
+
+        .tab {
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 10px;
+            position: relative;
+            cursor: pointer;
+            border-right: 1px solid var(--line);
+            transition: background 0.2s;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: transparent;
+            transition: background 0.25s;
+        }
+
+        .tab:hover {
+            background: var(--surface-hover);
+        }
+
+        .tab:hover::after {
+            background: #B5BCC3;
+        }
+
+        .tab.active {
+            background: var(--surface-bg);
+        }
+
+        .tab.active::after {
+            background: var(--line-active);
+        }
+
+        .tab-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.25s;
+        }
+
+        .tab.active .tab-dot {
+            background: var(--point-active);
+            width: 8px;
+            height: 8px;
+        }
+
+        .tab-title {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .tab-close::before,
+        .tab-close::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 2px;
+            background: var(--text-dim);
+            transition: background 0.2s;
+        }
+
+        .tab-close::before {
+            transform: rotate(45deg);
+        }
+
+        .tab-close::after {
+            transform: rotate(-45deg);
+        }
+
+        .tab:hover .tab-close {
+            opacity: 1;
+        }
+
+        .tab-close:hover::before,
+        .tab-close:hover::after {
+            background: var(--point-active);
+        }
+
+        .tab-new {
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .tab-new:hover {
+            background: var(--surface-hover);
+        }
+
+        .tab-new::before,
+        .tab-new::after {
+            content: '';
+            position: absolute;
+            background: var(--text-dim);
+            transition: background 0.2s;
+        }
+
+        .tab-new::before {
+            width: 12px;
+            height: 2px;
+        }
+
+        .tab-new::after {
+            width: 2px;
+            height: 12px;
+        }
+
+        .tab-new:hover::before,
+        .tab-new:hover::after {
+            background: var(--point-active);
+        }
+
+        /* === 内容区域（主面） === */
+        .content-surface {
+            height: 680px;
+            background: var(--surface-bg);
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 56px 32px;
+        }
+
+        /* 内容标题装饰 - 点 + 线 */
+        .title-decoration {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .title-line {
+            width: 48px;
+            height: 2px;
+            background: var(--point);
+        }
+
+        .title-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .title-dots .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--point);
+        }
+
+        .content-wrapper h1 {
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .content-wrapper p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper h2 {
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--text);
+            margin: 48px 0 20px;
+            padding-left: 16px;
+            border-left: 3px solid var(--point);
+        }
+
+        .content-wrapper h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text);
+            margin: 36px 0 16px;
+        }
+
+        /* 引用块 - 面 + 线 */
+        .quote-surface {
+            background: var(--surface-fg);
+            border-left: 4px solid var(--point);
+            padding: 20px 24px;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .quote-surface::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 8px;
+            height: 8px;
+            background: var(--point);
+            border-radius: 50%;
+        }
+
+        .quote-surface p {
+            margin-left: 20px;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* === 滚动条（线） === */
+        .content-surface::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .content-surface::-webkit-scrollbar-track {
+            background: var(--surface-bg);
+            border-left: 1px solid var(--line);
+        }
+
+        .content-surface::-webkit-scrollbar-thumb {
+            background: var(--line);
+            border: 3px solid var(--surface-bg);
+            transition: background 0.2s;
+        }
+
+        .content-surface::-webkit-scrollbar-thumb:hover {
+            background: #B5BCC3;
+        }
+
+        /* === 浮动控制面板（点 + 面） === */
+        .floating-panel {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--line);
+            padding: 2px;
+        }
+
+        .panel-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--surface-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .panel-btn:hover {
+            background: var(--surface-hover);
+        }
+
+        .panel-btn::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            transition: all 0.25s;
+        }
+
+        .panel-btn:hover::before {
+            background: var(--point-active);
+            width: 12px;
+            height: 12px;
+        }
+
+        /* 加载指示器 - 点的动画 */
+        .loading-dots {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            gap: 8px;
+        }
+
+        .loading-dots.active {
+            display: flex;
+        }
+
+        .loading-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--point);
+            border-radius: 50%;
+            animation: loadingPulse 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes loadingPulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* === 状态栏（线 + 点） === */
+        .status-line {
+            height: 32px;
+            background: var(--surface-fg);
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 24px;
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+        }
+
+        .status-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--line);
+        }
+
+        /* 资源条 - 线性进度 */
+        .resource-bars {
+            display: flex;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .resource-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resource-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-track {
+            width: 48px;
+            height: 2px;
+            background: var(--line);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--point);
+            transition: width 0.3s;
+        }
+
+        .resource-fill.warning {
+            background: var(--accent-amber);
+        }
+
+        .resource-fill.critical {
+            background: var(--accent-rose);
+        }
+
+        /* 额外的视觉层次细节 */
+        .content-wrapper ul {
+            margin: 20px 0 20px 24px;
+            color: var(--text);
+        }
+
+        .content-wrapper li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .content-wrapper strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部面 -->
+    <div class="top-surface">
+        <!-- Logo - 点的组合 -->
+        <div class="logo">
+            <div class="logo-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="logo-text">TIMEBRIDGE</div>
+        </div>
+
+        <!-- 导航线 -->
+        <div class="nav-line">
+            <div class="nav-btn">←</div>
+            <div class="nav-btn">→</div>
+            <div class="nav-btn">↻</div>
+        </div>
+
+        <!-- 地址面 -->
+        <div class="address-surface">
+            <div class="security-dot"></div>
+            <input type="text" class="address-input" value="https://timebridge.local/elegant-geometry" readonly>
+        </div>
+
+        <!-- 操作点 -->
+        <div class="action-dots">
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+        </div>
+    </div>
+
+    <!-- 标签线 -->
+    <div class="tab-line">
+        <div class="tab active">
+            <div class="tab-dot"></div>
+            <div class="tab-title">淡雅几何美学</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab">
+            <div class="tab-dot"></div>
+            <div class="tab-title">莫兰迪配色研究</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab">
+            <div class="tab-dot"></div>
+            <div class="tab-title">日式留白设计</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab-new"></div>
+    </div>
+
+    <!-- 内容面 -->
+    <div class="content-surface">
+        <div class="content-wrapper">
+            <div class="title-decoration">
+                <div class="title-line"></div>
+                <div class="title-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <h1>淡雅几何：克制的点线面美学</h1>
+
+            <p>这个配色方案借鉴了莫兰迪的灰调美学和日式侘寂哲学——用低饱和度的色彩创造宁静、优雅的视觉体验。</p>
+
+            <h2>配色哲学</h2>
+
+            <p>从高饱和的蓝色 <code>#2563EB</code> 降至灰蓝 <code>#7A8B99</code>，让强调色退到克制的位置。所有颜色都像蒙了一层薄雾，营造出柔和、内敛的气质。</p>
+
+            <div class="quote-surface">
+                <p>"真正的高雅不是引人注目，而是难以忘怀。低饱和度的配色让界面退到背景，让内容成为主角。"</p>
+            </div>
+
+            <h2>色彩构成</h2>
+
+            <ul>
+                <li><strong>灰蓝 #7A8B99</strong> — 主强调色，用于点和装饰线。这是天空在阴天时的颜色，宁静而不刺眼</li>
+                <li><strong>深灰蓝 #5D7A8C</strong> — 激活状态，比主色稍深，区分度刚好够用</li>
+                <li><strong>淡灰 #DDE1E6</strong> — 分隔线，像水墨画中的淡墨</li>
+                <li><strong>深灰 #4A5568</strong> — 激活线，权重感恰当</li>
+                <li><strong>灰绿 #90A8A4</strong> — 安全标识，不是艳绿而是雨后青苔的颜色</li>
+                <li><strong>灰琥珀 #B8A992</strong> — 警告色，温暖但不刺眼</li>
+            </ul>
+
+            <h2>视觉层次</h2>
+
+            <p>淡雅不代表平淡。通过精确的明度对比和线条粗细，依然能建立清晰的信息层级：</p>
+
+            <p><strong>强：</strong>激活标签的 2px 深灰底线<br>
+            <strong>中：</strong>标签点从 6px 变 8px，颜色从灰到灰蓝<br>
+            <strong>弱：</strong>分隔线和背景面的微妙差异</p>
+
+            <h2>适用场景</h2>
+
+            <p>这套配色特别适合长时间使用：</p>
+
+            <ul>
+                <li>低饱和度降低视觉疲劳</li>
+                <li>柔和的对比度不刺激眼睛</li>
+                <li>克制的强调色不会抢夺注意力</li>
+                <li>整体气质更专业、更成熟</li>
+            </ul>
+
+            <h2>文化参照</h2>
+
+            <p><strong>莫兰迪（Giorgio Morandi）</strong> — 意大利静物画大师，以灰调色彩闻名。他的画作没有鲜艳的颜色,却有着深沉的诗意。</p>
+
+            <p><strong>侘寂（わびさび）</strong> — 日本美学概念，推崇不完美、不永恒、不完整之美。淡雅的配色正是这种哲学的视觉表达。</p>
+
+            <p><strong>留白（Ma）</strong> — 东方设计中的"空"不是缺失，而是给观者呼吸的空间。低饱和度的配色创造了视觉上的留白。</p>
+
+            <h2>技术优势保持不变</h2>
+
+            <p>配色调整不影响渲染策略：</p>
+
+            <ul>
+                <li>依然是纯几何元素（直线、矩形、正圆）</li>
+                <li>依然是离散状态切换（无动画插值）</li>
+                <li>依然是 6 种颜色（无渐变、无阴影）</li>
+                <li>依然是预烘焙点 + SWAR 混合</li>
+            </ul>
+
+            <p>只是把"醒目"换成了"耐看"。</p>
+        </div>
+    </div>
+
+    <!-- 浮动面板 -->
+    <div class="floating-panel">
+        <div class="panel-btn" title="回到顶部"></div>
+        <div class="panel-btn" title="书签"></div>
+        <div class="panel-btn" title="分享"></div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-dots">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+    </div>
+
+    <!-- 状态线 -->
+    <div class="status-line">
+        <div class="status-item">
+            <div class="status-dot"></div>
+            <span>READY</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>4,120 chars · 136ms</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>PIII 933MHz · Win98 SE</span>
+        </div>
+
+        <div class="resource-bars">
+            <div class="resource-bar">
+                <span class="resource-label">RAM</span>
+                <div class="resource-track">
+                    <div class="resource-fill" style="width: 64%;"></div>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <span class="resource-label">CPU</span>
+                <div class="resource-track">
+                    <div class="resource-fill" style="width: 38%;"></div>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <span class="resource-label">CACHE</span>
+                <div class="resource-track">
+                    <div class="resource-fill" style="width: 52%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

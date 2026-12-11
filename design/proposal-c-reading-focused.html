@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 C：阅读优化型</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #FAFAF9;
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* 顶部导航栏 - 极简 */
+        .top-nav {
+            height: 44px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E7E5E4;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1C1917;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            border-radius: 4px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #57534E;
+            font-size: 16px;
+            transition: background 0.15s;
+        }
+
+        .nav-btn:hover {
+            background: #F5F5F4;
+        }
+
+        .address-bar {
+            flex: 1;
+            height: 32px;
+            background: #F5F5F4;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .address-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #1C1917;
+            outline: none;
+        }
+
+        .reading-mode-toggle {
+            padding: 6px 12px;
+            background: #3B82F6;
+            color: #FFFFFF;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .reading-mode-toggle:hover {
+            background: #2563EB;
+        }
+
+        /* 主容器 */
+        .main-container {
+            display: flex;
+            height: 724px;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: 280px;
+            background: #FFFFFF;
+            border-right: 1px solid #E7E5E4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            height: 48px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E7E5E4;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1C1917;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-action {
+            font-size: 18px;
+            color: #57534E;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.15s;
+        }
+
+        .sidebar-action:hover {
+            background: #F5F5F4;
+        }
+
+        .toc-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .toc-item {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #57534E;
+            cursor: pointer;
+            margin-bottom: 2px;
+            transition: all 0.15s;
+        }
+
+        .toc-item:hover {
+            background: #F5F5F4;
+            color: #1C1917;
+        }
+
+        .toc-item.active {
+            background: #EFF6FF;
+            color: #3B82F6;
+            font-weight: 500;
+        }
+
+        .toc-item.level-2 {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        .toc-item.level-3 {
+            padding-left: 36px;
+            font-size: 12px;
+        }
+
+        /* 阅读区域 */
+        .reading-area {
+            flex: 1;
+            background: #FEFDFB;
+            overflow-y: auto;
+            padding: 48px 0;
+        }
+
+        .reading-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        .reading-content h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1C1917;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #E7E5E4;
+        }
+
+        .meta-item {
+            font-size: 13px;
+            color: #78716C;
+        }
+
+        .reading-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #292524;
+            margin-bottom: 24px;
+        }
+
+        .reading-content h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1C1917;
+            margin: 48px 0 20px;
+            line-height: 1.3;
+        }
+
+        .reading-content h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #292524;
+            margin: 36px 0 16px;
+            line-height: 1.4;
+        }
+
+        /* 阅读进度指示器 */
+        .reading-progress {
+            position: fixed;
+            top: 44px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #E7E5E4;
+            z-index: 100;
+        }
+
+        .reading-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%);
+            width: 35%;
+            transition: width 0.2s;
+        }
+
+        /* 浮动工具栏 */
+        .floating-toolbar {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #FFFFFF;
+            border: 1px solid #E7E5E4;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 8px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .floating-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #57534E;
+            font-size: 16px;
+            transition: background 0.15s;
+        }
+
+        .floating-btn:hover {
+            background: #F5F5F4;
+        }
+
+        /* 自定义滚动条 */
+        .reading-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .reading-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .reading-area::-webkit-scrollbar-thumb {
+            background: #D6D3D1;
+            border-radius: 4px;
+        }
+
+        .reading-area::-webkit-scrollbar-thumb:hover {
+            background: #A8A29E;
+        }
+    </style>
+</head>
+<body>
+    <!-- 阅读进度 -->
+    <div class="reading-progress">
+        <div class="reading-progress-fill"></div>
+    </div>
+
+    <!-- 顶部导航 -->
+    <div class="top-nav">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            TimeBridge
+        </div>
+        <div class="nav-controls">
+            <div class="nav-btn">←</div>
+            <div class="nav-btn">→</div>
+            <div class="nav-btn">↻</div>
+        </div>
+        <div class="address-bar">
+            <span>🔒</span>
+            <input type="text" value="https://github.com/readme/guides/getting-started" readonly>
+        </div>
+        <div class="reading-mode-toggle">阅读模式</div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 侧边栏目录 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">目录</div>
+                <div class="sidebar-action">−</div>
+            </div>
+            <div class="toc-list">
+                <div class="toc-item active">Introduction</div>
+                <div class="toc-item level-2">Getting Started</div>
+                <div class="toc-item level-2">Core Concepts</div>
+                <div class="toc-item">Architecture</div>
+                <div class="toc-item level-2">Layout Engine</div>
+                <div class="toc-item level-3">Fixed-point Flow</div>
+                <div class="toc-item level-3">Checkpoint System</div>
+                <div class="toc-item level-2">Rendering Pipeline</div>
+                <div class="toc-item level-3">SWAR Alpha Blending</div>
+                <div class="toc-item level-3">Band Cache</div>
+                <div class="toc-item">Implementation</div>
+                <div class="toc-item level-2">Memory Management</div>
+                <div class="toc-item level-2">Threading Model</div>
+                <div class="toc-item">Performance</div>
+                <div class="toc-item">References</div>
+            </div>
+        </div>
+
+        <!-- 阅读区域 -->
+        <div class="reading-area">
+            <div class="reading-content">
+                <h1>TimeBridge: A Lightweight Browser for Vintage Hardware</h1>
+
+                <div class="article-meta">
+                    <span class="meta-item">📅 2026-11-29</span>
+                    <span class="meta-item">⏱️ 15 min read</span>
+                    <span class="meta-item">📄 3,500 words</span>
+                </div>
+
+                <h2>Introduction</h2>
+                <p>TimeBridge is a text rendering and layout engine designed specifically for Windows 98 SE running on Pentium III hardware. Built with pure C99, it achieves modern web typography without relying on floating-point operations, dynamic memory allocation, or SSE2 instructions.</p>
+
+                <p>The core challenge was creating a system that could handle streaming text layout and anti-aliased rendering on hardware with just 128MB of RAM and a 933MHz single-core processor. This required rethinking every assumption about how browsers work.</p>
+
+                <h2>Architecture</h2>
+                <p>The system is built on three foundational components: a 16.16 fixed-point layout engine that processes text in chunks, a SWAR-based alpha blending renderer that produces anti-aliased glyphs without SIMD instructions, and a band-based caching system that manages pixel data in predictable memory regions.</p>
+
+                <h3>Fixed-point Flow</h3>
+                <p>All coordinates and measurements use 16.16 fixed-point arithmetic. This provides sub-pixel precision for text positioning while maintaining deterministic behavior across different compiler optimizations and hardware configurations.</p>
+
+                <p>The layout engine operates as a streaming state machine, processing text in variable-length chunks and maintaining word-wrap state across boundaries. It never builds a DOM tree—instead, it emits layout events that drive the renderer directly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮动工具栏 -->
+    <div class="floating-toolbar">
+        <div class="floating-btn" title="字体大小减小">A−</div>
+        <div class="floating-btn" title="字体大小增加">A+</div>
+        <div class="floating-btn" title="书签">★</div>
+        <div class="floating-btn" title="分享">⤴</div>
+    </div>
+</body>
+</html>

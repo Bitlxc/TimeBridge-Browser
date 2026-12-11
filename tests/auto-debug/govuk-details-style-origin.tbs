@@ -1,0 +1,22 @@
+TBDEBUG 1
+ON_FAILURE_SHOT govuk-failure
+OPEN https://design-system.service.gov.uk/components/details/default/index.html
+WAIT FIRST_PAINT 55000
+LOG govuk-first
+WAIT COMPLETE 60000
+ASSERT_ABSENT "We need to know your nationality"
+ASSERT_VISIBLE "Help with nationality"
+SHOT collapsed
+CLICK_TEXT "Help with nationality"
+WAIT COMPLETE 25000
+LOG govuk-open
+ASSERT_VISIBLE "Help with nationality"
+ASSERT_VISIBLE "We need to know your nationality"
+SHOT opened
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Help with nationality"
+ASSERT_VISIBLE "We need to know your nationality"
+SHOT returned
+EXIT

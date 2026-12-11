@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 E：极致单标签型</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #FFFFFF;
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* 顶部导航栏 - 超薄 */
+        .top-bar {
+            height: 36px;
+            background: #FAFAFA;
+            border-bottom: 1px solid #E0E0E0;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .logo-mark {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .nav-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #616161;
+            font-size: 14px;
+            transition: background 0.12s;
+        }
+
+        .nav-btn:hover {
+            background: #F5F5F5;
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .address-bar {
+            flex: 1;
+            height: 28px;
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .address-bar:focus-within {
+            border-color: #2196F3;
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.1);
+        }
+
+        .security-icon {
+            font-size: 12px;
+            color: #757575;
+        }
+
+        .address-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #212121;
+            outline: none;
+        }
+
+        .action-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #616161;
+            font-size: 16px;
+            transition: background 0.12s;
+        }
+
+        .action-btn:hover {
+            background: #F5F5F5;
+        }
+
+        /* 加载进度条 */
+        .loading-bar {
+            height: 2px;
+            background: #E0E0E0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2196F3 0%, #1976D2 100%);
+            width: 0%;
+            transition: width 0.3s;
+            display: none;
+        }
+
+        .loading-bar.active .loading-progress {
+            display: block;
+            animation: loading 2s ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* 主内容区 */
+        .content-area {
+            height: 730px;
+            background: #FFFFFF;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .page-content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 56px 32px;
+        }
+
+        .page-content h1 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #212121;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .page-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #F5F5F5;
+            font-size: 13px;
+            color: #757575;
+        }
+
+        .page-content p {
+            font-size: 17px;
+            line-height: 1.75;
+            color: #424242;
+            margin-bottom: 20px;
+        }
+
+        .page-content h2 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #212121;
+            margin: 40px 0 16px;
+            line-height: 1.3;
+        }
+
+        .page-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #424242;
+            margin: 32px 0 12px;
+            line-height: 1.4;
+        }
+
+        .page-content code {
+            background: #F5F5F5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            color: #E91E63;
+        }
+
+        /* 快捷操作悬浮按钮 */
+        .fab-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fab {
+            width: 48px;
+            height: 48px;
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            border-radius: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: #616161;
+            transition: all 0.2s;
+        }
+
+        .fab:hover {
+            background: #2196F3;
+            color: #FFFFFF;
+            border-color: #2196F3;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+            transform: scale(1.05);
+        }
+
+        .fab.primary {
+            background: #2196F3;
+            color: #FFFFFF;
+            border-color: #2196F3;
+        }
+
+        .fab.primary:hover {
+            background: #1976D2;
+            border-color: #1976D2;
+        }
+
+        /* 键盘快捷键提示 */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #757575;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        body:hover .keyboard-hint {
+            opacity: 1;
+        }
+
+        .keyboard-hint kbd {
+            display: inline-block;
+            padding: 2px 6px;
+            background: #F5F5F5;
+            border: 1px solid #E0E0E0;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #424242;
+            margin: 0 2px;
+        }
+
+        /* 自定义滚动条 */
+        .content-area::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: #BDBDBD;
+            border-radius: 5px;
+            border: 2px solid #FAFAFA;
+        }
+
+        .content-area::-webkit-scrollbar-thumb:hover {
+            background: #9E9E9E;
+        }
+
+        /* 极简通知 */
+        .minimal-notification {
+            position: fixed;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .minimal-notification.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="top-bar">
+        <div class="logo-mark"></div>
+        <div class="nav-controls">
+            <div class="nav-btn disabled">←</div>
+            <div class="nav-btn">→</div>
+            <div class="nav-btn">↻</div>
+        </div>
+        <div class="address-bar">
+            <span class="security-icon">🔒</span>
+            <input type="text" class="address-input" value="https://timebridge.local/minimal" readonly>
+        </div>
+        <div class="action-btn" title="书签">★</div>
+        <div class="action-btn" title="菜单">⋯</div>
+    </div>
+
+    <!-- 加载进度条 -->
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="content-area">
+        <div class="page-content">
+            <h1>极致单标签设计哲学</h1>
+
+            <div class="page-meta">
+                <span>📅 2026-11-29</span>
+                <span>⏱️ 8 min</span>
+                <span>💾 最小内存占用</span>
+            </div>
+
+            <p>这是 TimeBridge 的极简主义方案。没有标签栏、没有复杂工具栏，只有纯粹的阅读体验。</p>
+
+            <h2>为什么单标签？</h2>
+            <p>在 128MB RAM 的 Pentium III 上，每个标签都是宝贵资源。与其让用户开 5 个标签然后卡顿，不如专注做好一件事——<strong>当前这一页</strong>。</p>
+
+            <p>这不是限制，而是聚焦。移动端浏览器用户研究表明，80% 的时间用户只关注一个标签。在资源受限环境下，这个数字更高。</p>
+
+            <h2>核心特点</h2>
+            <p>• <strong>36px 顶栏</strong>：比传统浏览器少 50% 高度，给内容更多空间<br>
+            • <strong>无标签切换开销</strong>：不需要维护多个文档状态<br>
+            • <strong>内存占用恒定</strong>：单个 <code>TbDocument</code> + 8MB 带缓存<br>
+            • <strong>秒速后退/前进</strong>：历史栈只存 URL + 滚动位置，不存像素<br>
+            • <strong>键盘优先</strong>：<kbd>Ctrl</kbd>+<kbd>L</kbd> 地址栏，<kbd>Alt</kbd>+<kbd>←</kbd> 后退</p>
+
+            <h2>适用场景</h2>
+            <p>这个设计最适合"专注阅读"模式：打开一篇文档/文章/帮助页，读完，关闭。就像用 PDF 阅读器，而不是浏览器。</p>
+
+            <p>对于需要多标签的用户？可以打开多个窗口实例（每个约 12MB 基础开销），比标签更稳定——一个崩溃不影响其他。</p>
+
+            <h3>技术优势</h3>
+            <p>单标签意味着代码路径更简单：</p>
+            <p>• 无标签切换 UI 逻辑<br>
+            • 无多文档状态管理<br>
+            • 无缓存竞争<br>
+            • 无"哪个标签在哭"的调试场景</p>
+
+            <p>在 C99 无动态内存的约束下，这是最自然的设计。</p>
+
+            <h2>极简≠简陋</h2>
+            <p>极简是刻意的减法，不是功能缺失。这个方案保留了所有必要功能：导航、书签、历史、搜索——只是不试图同时做 5 件事。</p>
+
+            <p>在 2026 年提倡单标签浏览器看似复古，但对于 1998 年的硬件，这是最诚实的设计。</p>
+        </div>
+    </div>
+
+    <!-- 悬浮操作按钮 -->
+    <div class="fab-container">
+        <div class="fab" title="回到顶部">↑</div>
+        <div class="fab" title="书签">★</div>
+        <div class="fab primary" title="新窗口">+</div>
+    </div>
+
+    <!-- 键盘提示 -->
+    <div class="keyboard-hint">
+        <kbd>Ctrl</kbd>+<kbd>L</kbd> 地址栏 ·
+        <kbd>Alt</kbd>+<kbd>←</kbd> 后退 ·
+        <kbd>F5</kbd> 刷新 ·
+        <kbd>Ctrl</kbd>+<kbd>D</kbd> 书签
+    </div>
+
+    <!-- 极简通知 -->
+    <div class="minimal-notification">已添加到书签</div>
+</body>
+</html>

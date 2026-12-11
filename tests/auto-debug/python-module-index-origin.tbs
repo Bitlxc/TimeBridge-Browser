@@ -1,0 +1,23 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.python.org/3.14/py-modindex.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 85000
+LOG python-module-index
+JUMP "Future statement definitions"
+SCROLL -4
+ASSERT_VISIBLE "__future__"
+ASSERT_VISIBLE "Future statement definitions"
+ASSERT_VISIBLE "Low-level threading API."
+SHOT index
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "__future__"
+ASSERT_VISIBLE "Future statement definitions"
+ASSERT_VISIBLE "Low-level threading API."
+SHOT returned
+JUMP "IANA time zone support"
+ASSERT_VISIBLE "zoneinfo"
+ASSERT_VISIBLE "IANA time zone support"
+EXIT

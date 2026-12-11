@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT media-objects-failure
+OPEN https://mdn.github.io/css-examples/css-cookbook/media-objects--download.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 30000
+LOG mdn-media-objects
+ASSERT_VISIBLE "Lorem ipsum dolor sit amet"
+ASSERT_VISIBLE "An optional footer goes here."
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Lorem ipsum dolor sit amet"
+ASSERT_VISIBLE "An optional footer goes here."
+SHOT returned
+EXIT

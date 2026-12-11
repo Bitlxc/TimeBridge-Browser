@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Repository layout</title>
+<style>
+.layout {display:flex; width:501px; gap:17px; margin:auto}
+.index {width:180px; font-size:16px; line-height:25px}
+.files {flex-grow:1; font-size:16px; line-height:25px}
+.index .inner {width:75%; margin-left:10px}
+.files .inner {width:75%; margin-left:11px}
+.thumb {width:50%}
+.tight {width:200px}
+.ratio-left {flex:1 0 30% !important; font-size:16px; line-height:25px; min-width:0}
+.ratio-right {flex:1 1 120px; flex-grow:2; font-size:16px; line-height:25px; min-width:0}
+.zero-left {width:190px; flex:1; min-width:0}
+.zero-right {flex:2 0 0; min-width:0}
+</style></head><body>
+<header>Repository layout sample</header>
+<div class="layout">
+<aside class="index"><div>Project index</div>
+<section class="inner"><div>Index inset</div>
+<table><tr><th>Key</th><th>Value</th></tr><tr><td>Mode</td><td>Local</td></tr></table>
+</section></aside>
+<main class="files"><div>Project files</div>
+<section class="inner"><div>Files inset</div><img class="thumb" src="local-half.png">
+<div><a href="local-article-next.html">Open documentation</a></div></section></main>
+</div>
+<footer>After both columns</footer>
+<div class="layout tight"><aside class="index">Narrow left</aside><main class="files"><div>Initially vertical</div></main></div>
+<div class="layout"><aside class="files"><div class="inner">Second left</div></aside><aside class="index"><div class="inner">Second right</div></aside></div>
+<div class="layout"><div class="ratio-left" style="flex-basis:200px">Library files</div><div class="ratio-right" style="width:190px">Release notes</div></div>
+<div class="layout tight"><div class="ratio-left">Package index</div><div class="ratio-right" style="flex-basis:150px">Build status</div></div>
+<div class="layout"><div class="zero-left">Browse</div><div class="zero-right">Get started</div></div>
+<p>End of repository layout sample.</p>
+</body></html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeBridge 启动屏幕 - 粉绿自然主题</title>
+    <style>
+        :root {
+            color-scheme: light;
+            /* 粉绿自然主题 */
+            --point-pink: #D4A5A5;
+            --point-green: #9BB899;
+            --point-pink-active: #B88989;
+            --point-green-dark: #7A9B77;
+            --line: #E8E5E3;
+            --line-active: #8B7E77;
+            --surface-bg: #FDFCFB;
+            --surface-fg: #FAF9F8;
+            --text: #5D5555;
+            --text-dim: #A39F9B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--surface-bg);
+            width: 1024px;
+            height: 768px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+            max-width: 400px;
+        }
+
+        /* === Logo 部分 === */
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot-12px-pink {
+            width: 12px;
+            height: 12px;
+            background: var(--point-pink);
+            border-radius: 50%;
+        }
+
+        .dot-16px-green {
+            width: 16px;
+            height: 16px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        /* === 进度部分 === */
+        .progress-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: var(--line);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--point-pink) 0%, var(--point-green) 100%);
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .percentage {
+            font-size: 13px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .eta {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-align: right;
+        }
+
+        .eta-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-bottom: 2px;
+        }
+
+        .eta-value {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* === 状态信息 === */
+        .status-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: var(--surface-fg);
+            border-radius: 6px;
+            border: 1px solid var(--line);
+        }
+
+        .status-line {
+            font-size: 12px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot-pink {
+            width: 6px;
+            height: 6px;
+            background: var(--point-pink);
+            border-radius: 50%;
+        }
+
+        .status-dot-green {
+            width: 6px;
+            height: 6px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .status-text {
+            flex: 1;
+        }
+
+        .status-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo 部分 -->
+        <div class="logo-section">
+            <div class="logo-dots">
+                <div class="dot-12px-pink"></div>
+                <div class="dot-16px-green"></div>
+                <div class="dot-12px-pink"></div>
+            </div>
+            <div class="logo-text">TIMEBRIDGE</div>
+            <div class="tagline">LIGHTWEIGHT BROWSER ENGINE</div>
+        </div>
+
+        <!-- 进度部分 -->
+        <div class="progress-section">
+            <!-- 进度条 -->
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+
+            <!-- 进度信息 -->
+            <div class="progress-info">
+                <div class="percentage">0%</div>
+                <div class="eta">
+                    <div class="eta-label">预计时间</div>
+                    <div class="eta-value">0.0 秒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态信息 -->
+        <div class="status-info">
+            <div class="status-line">
+                <div class="status-dot-pink"></div>
+                <span class="status-text">初始化: <span class="status-value">就绪</span></span>
+            </div>
+            <div class="status-line">
+                <div class="status-dot-green"></div>
+                <span class="status-text">系统: <span class="status-value">Win98 SE</span></span>
+            </div>
+            <div class="status-line">
+                <div class="status-dot-pink"></div>
+                <span class="status-text">内存: <span class="status-value">128 MB</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 进度条演示动画
+        let progress = 0;
+        const startTime = Date.now();
+        const totalDuration = 3000; // 3 秒完成
+
+        function updateProgress() {
+            const elapsed = Date.now() - startTime;
+            progress = Math.min((elapsed / totalDuration) * 100, 100);
+
+            const bar = document.querySelector('.progress-bar');
+            const percentageEl = document.querySelector('.percentage');
+            const etaValueEl = document.querySelector('.eta-value');
+
+            bar.style.width = progress + '%';
+            percentageEl.textContent = Math.floor(progress) + '%';
+
+            const remaining = Math.max((totalDuration - elapsed) / 1000, 0);
+            etaValueEl.textContent = remaining.toFixed(1) + ' 秒';
+
+            if (progress < 100) {
+                requestAnimationFrame(updateProgress);
+            }
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>

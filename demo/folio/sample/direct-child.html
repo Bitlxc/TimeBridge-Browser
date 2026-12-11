@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Child selector</title>
+<style>.article > p { margin-left: 32px; } p.notice.important { margin-left: 48px; }</style></head>
+<body><div class="article">
+<p>Direct paragraph</p>
+<section><p>Nested paragraph</p></section>
+</div><p>Outside paragraph</p>
+<p class="important notice">Both classes</p><p class="notice">Single class</p>
+<div style="width:401px"><p style="margin:0 3% 0 10%;padding:0 4% 0 5%">Inset paragraph</p>
+<p>Restored paragraph</p></div>
+<div style="width:400px;box-sizing:border-box"><p style="width:50%;padding:0 20px;margin:auto;box-sizing:border-box">Border sizing</p>
+<p style="width:50%;padding:0 20px;margin:auto">Content sizing</p></div></body></html>

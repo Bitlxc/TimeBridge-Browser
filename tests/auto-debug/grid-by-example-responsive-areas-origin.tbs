@@ -1,0 +1,24 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://gridbyexample.com/examples/code/example13/
+WAIT FIRST_PAINT 55000
+LOG grid-responsive-areas
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Header"
+ASSERT_VISIBLE "Sidebar"
+ASSERT_VISIBLE "Content"
+ASSERT_VISIBLE "Sidebar 2"
+ASSERT_VISIBLE "More content than"
+ASSERT_VISIBLE "Footer"
+SHOT placement
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Header"
+ASSERT_VISIBLE "Sidebar"
+ASSERT_VISIBLE "Content"
+ASSERT_VISIBLE "Sidebar 2"
+ASSERT_VISIBLE "More content than"
+ASSERT_VISIBLE "Footer"
+SHOT returned
+EXIT

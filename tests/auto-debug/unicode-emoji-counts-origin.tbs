@@ -1,0 +1,20 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://unicode.org/emoji/charts/emoji-counts.html
+WAIT FIRST_PAINT 55000
+LOG unicode-first
+WAIT COMPLETE 85000
+LOG unicode-complete
+JUMP "Smileys & Emotion"
+ASSERT_VISIBLE "Smileys & Emotion"
+ASSERT_VISIBLE "Food & Drink"
+ASSERT_VISIBLE "Flags"
+SHOT emoji-counts
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Smileys & Emotion"
+ASSERT_VISIBLE "Food & Drink"
+ASSERT_VISIBLE "Flags"
+SHOT returned
+EXIT

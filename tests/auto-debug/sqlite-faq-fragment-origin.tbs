@@ -1,0 +1,20 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.sqlite.org/faq.html
+WAIT FIRST_PAINT 50000
+LOG sqlite-faq-first
+WAIT COMPLETE 75000
+JUMP "type affinity"
+ASSERT_VISIBLE "type affinity"
+SHOT affinity-link
+CLICK_TEXT "type affinity"
+WAIT FIRST_PAINT 75000
+ASSERT_VISIBLE "In order to maximize compatibility"
+SHOT target
+WAIT COMPLETE 75000
+LOG sqlite-affinity-chapter
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "type affinity"
+SHOT returned
+EXIT

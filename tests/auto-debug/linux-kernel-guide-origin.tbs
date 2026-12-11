@@ -1,0 +1,21 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.kernel.org/6.12/admin-guide/README.html
+WAIT FIRST_PAINT 50000
+LOG kernel-first
+WAIT COMPLETE 75000
+ASSERT_TEXT "Linux kernel release 6.x"
+JUMP "Documentation/process/changes.rst"
+ASSERT_VISIBLE "Documentation/process/changes.rst"
+SHOT requirements-link
+CLICK_TEXT "Documentation/process/changes.rst"
+WAIT FIRST_PAINT 75000
+ASSERT_VISIBLE "This document is designed to provide a list"
+SHOT target
+WAIT COMPLETE 75000
+LOG kernel-linked-document
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Documentation/process/changes.rst"
+SHOT returned
+EXIT

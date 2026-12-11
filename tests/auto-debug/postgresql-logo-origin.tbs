@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.postgresql.org/docs/15/tutorial.html
+WAIT FIRST_PAINT 45000
+LOG postgresql-logo-first
+WAIT COMPLETE 85000
+LOG postgresql-logo-complete
+ASSERT_ABSENT "PostgreSQL Elephant Logo"
+ASSERT_VISIBLE "Home"
+SHOT postgresql-logo
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Home"
+SHOT returned
+EXIT

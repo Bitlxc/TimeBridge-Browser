@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset=utf-8>
+<title>Internal title should not be rendered</title>
+<link rel=stylesheet href=document-structure.css>
+<template>
+  <meta http-equiv=refresh content="0;url=/wrong">
+  <link rel=stylesheet href=not-fetched.css>
+  <img src=not-fetched.png alt="Inert template copy">
+  <template><a href=/wrong>Nested template link</a></template>
+</template>
+<main>
+<h1>Repository guide</h1>
+<h2>Reading notes</h2>
+<p class=warning>Separate paragraph
+<div>Normal body text</div>
+<p><a href=local-article-next.html>Open next article</a>
+</main>

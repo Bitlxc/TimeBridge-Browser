@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://en.wikipedia.org/wiki/Enclosed_Alphanumerics
+WAIT FIRST_PAINT 55000
+LOG enclosed-first
+WAIT COMPLETE 85000
+LOG enclosed-complete
+JUMP "Several terms redirect here"
+ASSERT_VISIBLE "Several terms redirect here"
+SHOT enclosed
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Several terms redirect here"
+SHOT returned
+EXIT

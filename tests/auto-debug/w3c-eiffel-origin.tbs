@@ -1,0 +1,13 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/Style/Examples/007/eiffel.jpg
+WAIT FIRST_PAINT 45000
+LOG w3c-eiffel-first
+WAIT COMPLETE 85000
+LOG w3c-eiffel-complete
+SHOT w3c-eiffel
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT

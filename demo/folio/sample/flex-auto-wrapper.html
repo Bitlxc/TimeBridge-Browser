@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flexible repository sidebar</title>
+<style>
+.layout { display:flex; width:501px; gap:17px; margin:auto; font-size:16px; line-height:25px }
+.wrap { flex-wrap:wrap }
+.files { flex:1 1 0; min-width:32px }
+.wrapper { display:flex; flex-direction:row-reverse; width:auto; margin-left:0; padding-right:0 }
+.pane { width:clamp(220px, var(--pane-width, 260px), calc(100vw - 764px)); max-width:256px; padding:0 7px; box-sizing:border-box }
+.content-box { width:228px; padding:0 6px; box-sizing:content-box }
+.divider { display:none; width:6px }
+.tight { width:270px }
+.percent { width:40% }
+</style>
+<header>Release archive</header>
+<div class="layout wrap">
+  <main class="files">Recent commits</main>
+  <aside class="wrapper"><div class="divider">Hidden divider</div><section class="pane">
+    <div><a href="local-article-next.html">Release details</a></div>
+    <div>Project maintainers</div>
+  </section></aside>
+</div>
+<footer>End of release overview</footer>
+<div class="layout">
+  <aside><section class="content-box">Project files</section></aside>
+  <main class="files">Repository contents</main>
+</div>
+<div class="layout wrap tight">
+  <main class="files">Narrow source list</main>
+  <aside class="wrapper"><section class="pane">Narrow sidebar</section></aside>
+</div>
+<div class="layout">
+  <main class="files">Extra child fallback</main>
+  <aside class="wrapper"><div class="pane">First aside child</div><div class="pane">Second aside child</div></aside>
+</div>
+<div class="layout">
+  <main class="files">Percentage fallback</main>
+  <aside class="wrapper"><div class="percent">Percentage child</div></aside>
+</div>
+<div class="layout">
+  <main class="files">Anonymous text fallback</main>
+  <aside class="wrapper">Bare heading<div class="pane">Fixed after text</div></aside>
+</div>
+<footer>End of wrapper sample</footer>

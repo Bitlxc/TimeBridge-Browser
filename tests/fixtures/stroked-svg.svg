@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="88" viewBox="0 0 160 88">
+  <defs><clipPath id="cut"><rect x="8" y="8" width="142" height="72"/></clipPath></defs>
+  <g aria-label="stroke test" clip-path="url(#cut)" fill="none" stroke="#0673ba" stroke-width="8">
+    <circle cx="35" cy="44" r="23"/>
+    <circle cx="68" cy="67" r="9" stroke-opacity=".5"/>
+    <g transform="rotate(-25 110 44)">
+      <path d="M86 26 134 26"/>
+      <path d="m86 44h48" stroke-linecap="round"/>
+      <line x1="86" y1="62" x2="134" y2="62" stroke-linecap="square"/>
+    </g>
+  </g>
+</svg>

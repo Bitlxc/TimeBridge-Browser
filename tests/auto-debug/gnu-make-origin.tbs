@@ -1,0 +1,23 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.gnu.org/software/make/manual/html_node/Prerequisite-Types.html
+WAIT FIRST_PAINT 55000
+LOG gnu-first
+WAIT COMPLETE 65000
+ASSERT_TEXT "Types of Prerequisites"
+ASSERT_TEXT "normal-prerequisites"
+ASSERT_TEXT "don’t want to rebuild"
+ASSERT_TEXT "$(COMPILE.c) $(OUTPUT_OPTION) $<"
+ASSERT_ABSENT "&rsquo;"
+ASSERT_ABSENT "&lsquo;"
+JUMP "Order-only prerequisites are never"
+ASSERT_VISIBLE "Order-only prerequisites are never"
+SHOT rule
+OPEN https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html
+WAIT COMPLETE 65000
+ASSERT_TEXT "4.2 Rule Syntax"
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Order-only prerequisites are never"
+SHOT returned
+EXIT

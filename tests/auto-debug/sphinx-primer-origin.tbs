@@ -1,0 +1,21 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
+WAIT FIRST_PAINT 50000
+LOG sphinx-first
+WAIT COMPLETE 75000
+ASSERT_TEXT "reStructuredText Primer"
+JUMP "Cross-referencing arbitrary locations"
+ASSERT_VISIBLE "Cross-referencing arbitrary locations"
+SHOT referencing-link
+CLICK_TEXT "Cross-referencing arbitrary locations"
+WAIT FIRST_PAINT 75000
+ASSERT_VISIBLE "To support cross-referencing to arbitrary locations"
+SHOT target
+WAIT COMPLETE 75000
+LOG sphinx-linked-document
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Cross-referencing arbitrary locations"
+SHOT returned
+EXIT

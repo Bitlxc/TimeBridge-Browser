@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeBridge 骨架预渲染 - 粉绿自然主题</title>
+    <style>
+        :root {
+            color-scheme: light;
+            /* 粉绿自然主题 */
+            --point-pink: #D4A5A5;
+            --point-green: #9BB899;
+            --point-pink-active: #B88989;
+            --point-green-dark: #7A9B77;
+            --line: #E8E5E3;
+            --line-active: #8B7E77;
+            --surface-bg: #FDFCFB;
+            --surface-fg: #FAF9F8;
+            --text: #5D5555;
+            --text-dim: #A39F9B;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--surface-bg);
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === 顶部栏（48px） === */
+        .top-bar {
+            height: 48px;
+            background: var(--surface-bg);
+            border-bottom: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot-6px {
+            width: 6px;
+            height: 6px;
+            background: var(--point-pink);
+            border-radius: 50%;
+        }
+
+        .dot-8px {
+            width: 8px;
+            height: 8px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        .nav-line {
+            display: flex;
+            gap: 1px;
+            background: var(--line);
+            padding: 1px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 32px;
+            background: var(--surface-bg);
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-fg);
+        }
+
+        .address-bar {
+            flex: 1;
+            height: 36px;
+            background: var(--surface-bg);
+            border: 2px solid var(--line);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .address-bar:hover {
+            border-color: var(--point-pink);
+        }
+
+        .security-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .address-text {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .action-dots {
+            display: flex;
+            gap: 16px;
+        }
+
+        .action-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-dim);
+            border-radius: 50%;
+        }
+
+        /* === 标签栏（40px） === */
+        .tab-bar {
+            height: 40px;
+            background: var(--surface-fg);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+
+        .tab-slot {
+            min-width: 180px;
+            height: 32px;
+            background: var(--surface-bg);
+            border-radius: 4px;
+            margin-right: 2px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            border-bottom: 2px solid var(--point-pink);
+        }
+
+        .tab-slot:hover {
+            background: var(--surface-fg);
+        }
+
+        .tab-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point-pink-active);
+            border-radius: 50%;
+        }
+
+        .tab-title {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* === 进度条（2px，居中） === */
+        .progress-container {
+            height: 2px;
+            background: var(--line);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--point-pink) 0%, var(--point-green) 100%);
+            width: 45%;
+        }
+
+        /* === 内容槽位（内容居中示意） === */
+        .content-area {
+            flex: 1;
+            background: var(--surface-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .slot-placeholder {
+            max-width: 760px;
+            width: 100%;
+            padding: 48px 32px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .slot-label {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        /* === 状态栏（32px） === */
+        .status-bar {
+            height: 32px;
+            background: var(--surface-fg);
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+            font-size: 11px;
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .status-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--line);
+        }
+
+        .resource-bars {
+            display: flex;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .resource-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .resource-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-track {
+            width: 48px;
+            height: 2px;
+            background: var(--line);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-fill-pink {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--point-pink);
+            width: 65%;
+        }
+
+        .resource-fill-green {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--point-green);
+            width: 48%;
+        }
+
+        /* 烘焙说明 */
+        .bake-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.5;
+            max-width: 320px;
+        }
+
+        .bake-info strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .bake-info code {
+            background: var(--surface-fg);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: var(--point-pink);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏（高度：48px） -->
+    <div class="top-bar">
+        <div class="logo">
+            <div class="logo-dots">
+                <div class="dot-6px"></div>
+                <div class="dot-8px"></div>
+                <div class="dot-6px"></div>
+            </div>
+            <div class="logo-text">TIMEBRIDGE</div>
+        </div>
+        <div class="nav-line">
+            <button class="nav-btn">←</button>
+            <button class="nav-btn">→</button>
+            <button class="nav-btn">↻</button>
+        </div>
+        <div class="address-bar">
+            <div class="security-dot"></div>
+            <div class="address-text">https://github.com/readme</div>
+        </div>
+        <div class="action-dots">
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+        </div>
+    </div>
+
+    <!-- 标签栏（高度：40px） -->
+    <div class="tab-bar">
+        <div class="tab-slot">
+            <div class="tab-dot"></div>
+            <div class="tab-title">Reading Demo</div>
+        </div>
+    </div>
+
+    <!-- 进度条（高度：2px，居中） -->
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+    <!-- 内容区域（可变高度） -->
+    <div class="content-area">
+        <div class="slot-placeholder">
+            <div class="slot-label">📖 内容槽位</div>
+            <p>这是骨架预渲染中的动态内容区域。<br>运行时排版结果将绘制在这个区域内。<br><br>骨架尺寸：1024×768px<br>顶栏：48px | 标签栏：40px | 进度条：2px | 状态栏：32px<br>内容可用高度：646px</p>
+        </div>
+    </div>
+
+    <!-- 状态栏（高度：32px） -->
+    <div class="status-bar">
+        <div class="status-item">
+            <div class="status-dot"></div>
+            <span>READY</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>3,842 chars · 136ms</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>PIII 933MHz · Win98 SE</span>
+        </div>
+        <div class="resource-bars">
+            <div class="resource-bar">
+                <span class="resource-label">RAM</span>
+                <div class="resource-track">
+                    <div class="resource-fill-pink"></div>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <span class="resource-label">CPU</span>
+                <div class="resource-track">
+                    <div class="resource-fill-green"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 烘焙说明 -->
+    <div class="bake-info">
+        <strong>🌸 骨架预渲染</strong>
+        粉绿自然主题<br>
+        将此页面烘焙为 32-bit BGRA BMP<br>
+        <code>1024×768px</code><br>
+        生成 C 数组用于 Win98 端快速渲染
+    </div>
+</body>
+</html>

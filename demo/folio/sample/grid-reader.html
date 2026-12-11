@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Two track Grid</title>
+<style>
+.grid {display:grid; width:501px; margin:auto; gap:5px 17px; grid-template-columns:minmax(0, 1fr) 180px; line-height:25px; font-size:16px}
+.inner {margin-left:11px; width:75%}
+.fractions {grid-template-columns:2fr 1fr}
+.fixed {grid-template-columns:30% 200px}
+.narrow {width:190px}
+.place {grid-column:2}
+</style></head><body>
+<header>Repository Grid sample</header>
+<div class="grid">
+<main><div>Repository files</div><section class="inner"><div>Nested notes</div>
+<img src="local-half.png" style="width:50%"><div><a href="local-article-next.html">Read project notes</a></div></section></main>
+<aside style="padding-left:7px"><div>Repository sidebar</div><div>License information</div></aside>
+</div>
+<footer>After repository grid</footer>
+<div class="grid fractions"><div>Fraction left</div><div>Fraction right</div></div>
+<div class="grid fixed"><div>Fixed left</div><div>Fixed right</div></div>
+<div class="grid narrow"><div>Narrow first</div><div>Narrow second</div></div>
+<div class="grid"><div class="place">Placed first</div><div>Placed second</div></div>
+<div class="grid" style="width:502px;grid-template-columns:repeat(2,minmax(0, 1fr))"><div>Repeat first</div><div>Repeat second</div></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div>Unsupported first</div><div>Unsupported second</div></div>
+<div>End of Grid sample.</div></body></html>

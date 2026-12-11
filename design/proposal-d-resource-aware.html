@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 D：资源感知型</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #F9FAFB;
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* 顶部标签栏 */
+        .tab-bar {
+            height: 36px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+        }
+
+        .tab {
+            height: 32px;
+            min-width: 160px;
+            max-width: 200px;
+            background: #F3F4F6;
+            border-radius: 6px 6px 0 0;
+            margin-right: 2px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 13px;
+            color: #374151;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .tab:hover {
+            background: #E5E7EB;
+        }
+
+        .tab.active {
+            background: #EFF6FF;
+            color: #1E40AF;
+        }
+
+        .tab-icon {
+            width: 14px;
+            height: 14px;
+            margin-right: 6px;
+            border-radius: 2px;
+            background: #9CA3AF;
+        }
+
+        .tab.active .tab-icon {
+            background: #3B82F6;
+        }
+
+        .tab-title {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            margin-left: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+        .tab:hover .tab-close {
+            opacity: 1;
+        }
+
+        .tab-limit-indicator {
+            padding: 4px 12px;
+            margin-left: auto;
+            font-size: 11px;
+            color: #6B7280;
+            background: #F3F4F6;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .limit-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10B981;
+        }
+
+        .limit-dot.warning {
+            background: #F59E0B;
+        }
+
+        .limit-dot.critical {
+            background: #EF4444;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            height: 44px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .nav-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #6B7280;
+            font-size: 16px;
+            transition: background 0.15s;
+        }
+
+        .nav-btn:hover {
+            background: #F3F4F6;
+        }
+
+        .address-container {
+            flex: 1;
+            display: flex;
+            gap: 8px;
+        }
+
+        .address-bar {
+            flex: 1;
+            height: 36px;
+            background: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+            transition: all 0.15s;
+        }
+
+        .address-bar:focus-within {
+            background: #FFFFFF;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .address-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #111827;
+            outline: none;
+        }
+
+        /* 资源状态栏（嵌入式） */
+        .resource-status {
+            display: flex;
+            gap: 12px;
+            padding: 0 12px;
+            border-left: 1px solid #E5E7EB;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resource-label {
+            font-size: 11px;
+            color: #6B7280;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-meter {
+            width: 60px;
+            height: 6px;
+            background: #E5E7EB;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .resource-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .resource-fill.warning {
+            background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+        }
+
+        .resource-fill.critical {
+            background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+        }
+
+        .resource-value {
+            font-size: 11px;
+            color: #111827;
+            font-weight: 600;
+            min-width: 32px;
+            text-align: right;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            height: 648px;
+            background: #FFFFFF;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .page-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .page-content h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 24px;
+        }
+
+        .page-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #374151;
+            margin-bottom: 16px;
+        }
+
+        /* 资源警告横幅 */
+        .resource-warning {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-bottom: 1px solid #F59E0B;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .warning-icon {
+            width: 20px;
+            height: 20px;
+            background: #F59E0B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .warning-text {
+            flex: 1;
+            font-size: 13px;
+            color: #92400E;
+        }
+
+        .warning-action {
+            padding: 6px 12px;
+            background: #FFFFFF;
+            border: 1px solid #F59E0B;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #92400E;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .warning-action:hover {
+            background: #FEF3C7;
+        }
+
+        /* 底部状态栏 */
+        .status-bar {
+            height: 40px;
+            background: #F9FAFB;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font-size: 12px;
+            color: #6B7280;
+            gap: 16px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-icon.ready {
+            background: #10B981;
+        }
+
+        .status-icon.loading {
+            background: #3B82F6;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-divider {
+            width: 1px;
+            height: 16px;
+            background: #E5E7EB;
+        }
+
+        /* 资源详情面板（悬浮） */
+        .resource-detail-panel {
+            position: fixed;
+            top: 80px;
+            right: 12px;
+            width: 280px;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            display: none;
+        }
+
+        .resource-status:hover + .resource-detail-panel {
+            display: block;
+        }
+
+        .resource-detail-panel:hover {
+            display: block;
+        }
+
+        .detail-header {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #F3F4F6;
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #6B7280;
+        }
+
+        .detail-value {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .detail-value.warning {
+            color: #F59E0B;
+        }
+
+        .detail-value.critical {
+            color: #EF4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- 标签栏 -->
+    <div class="tab-bar">
+        <div class="tab active">
+            <div class="tab-icon"></div>
+            <div class="tab-title">TimeBridge Docs</div>
+            <div class="tab-close">×</div>
+        </div>
+        <div class="tab">
+            <div class="tab-icon"></div>
+            <div class="tab-title">GitHub</div>
+            <div class="tab-close">×</div>
+        </div>
+        <div class="tab">
+            <div class="tab-icon"></div>
+            <div class="tab-title">New Tab</div>
+            <div class="tab-close">×</div>
+        </div>
+        <div class="tab-limit-indicator">
+            <div class="limit-dot"></div>
+            <span>3/5 标签</span>
+        </div>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <div class="nav-group">
+            <div class="nav-btn">←</div>
+            <div class="nav-btn">→</div>
+            <div class="nav-btn">↻</div>
+            <div class="nav-btn">⌂</div>
+        </div>
+        <div class="address-container">
+            <div class="address-bar">
+                <span>🔒</span>
+                <input type="text" value="https://timebridge.local/docs" readonly>
+            </div>
+        </div>
+        <div class="resource-status">
+            <div class="resource-item">
+                <span class="resource-label">RAM</span>
+                <div class="resource-meter">
+                    <div class="resource-fill warning" style="width: 72%;"></div>
+                </div>
+                <span class="resource-value">72%</span>
+            </div>
+            <div class="resource-item">
+                <span class="resource-label">CPU</span>
+                <div class="resource-meter">
+                    <div class="resource-fill" style="width: 45%;"></div>
+                </div>
+                <span class="resource-value">45%</span>
+            </div>
+            <div class="resource-item">
+                <span class="resource-label">缓存</span>
+                <div class="resource-meter">
+                    <div class="resource-fill" style="width: 58%;"></div>
+                </div>
+                <span class="resource-value">58%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 资源详情面板 -->
+    <div class="resource-detail-panel">
+        <div class="detail-header">系统资源</div>
+        <div class="detail-row">
+            <span class="detail-label">内存使用</span>
+            <span class="detail-value warning">92 / 128 MB</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">可用内存</span>
+            <span class="detail-value">36 MB</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">带缓存</span>
+            <span class="detail-value">4.6 / 8.0 MB</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">字体缓存</span>
+            <span class="detail-value">72 KB</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">活动标签</span>
+            <span class="detail-value">3 / 5</span>
+        </div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="content-area">
+        <!-- 资源警告 -->
+        <div class="resource-warning">
+            <div class="warning-icon">!</div>
+            <div class="warning-text">
+                内存使用接近限制（92/128 MB）。建议关闭不活动的标签以保持流畅性能。
+            </div>
+            <button class="warning-action">优化标签</button>
+        </div>
+
+        <div class="page-content">
+            <h1>资源感知型浏览器设计</h1>
+            <p>TimeBridge 专为资源受限环境设计。这个界面方案将系统资源状态作为一等公民，让用户清楚了解当前系统负载和限制。</p>
+
+            <p><strong>核心特性：</strong></p>
+            <p>• 实时资源监控：工具栏嵌入式 RAM/CPU/缓存三条进度条，悬停显示详细面板</p>
+            <p>• 标签限制可见：标签栏右侧显示 "3/5 标签"，接近限制时点变黄/红</p>
+            <p>• 主动警告：内存超过 70% 时顶部显示警告横幅，提供一键优化</p>
+            <p>• 透明化约束：用户始终知道还能开几个标签、还剩多少内存</p>
+
+            <p>这种设计哲学是："与其隐藏限制导致崩溃，不如让用户参与资源管理"。在 128MB 机器上，透明度就是稳定性。</p>
+        </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div class="status-bar">
+        <div class="status-item">
+            <div class="status-icon ready"></div>
+            <span>就绪</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>已加载 3,245 字</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>渲染时间: 142ms</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>Pentium III 933MHz · Windows 98 SE</span>
+        </div>
+    </div>
+</body>
+</html>

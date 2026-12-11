@@ -1,0 +1,19 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://github.com/libexpat/libexpat/issues/1030
+WAIT FIRST_PAINT 55000
+LOG issue-first
+WAIT COMPLETE 85000
+ASSERT_TEXT "Extend changelog"
+ASSERT_TEXT "document in change log"
+JUMP "Regular releases:"
+ASSERT_VISIBLE "Regular releases:"
+ASSERT_VISIBLE "[x] Bump .so"
+SHOT issue
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Regular releases:"
+ASSERT_VISIBLE "[x] Bump .so"
+SHOT returned
+EXIT

@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT flex-align-content-failure
+OPEN https://wpt.live/css/css-flexbox/align-content_space-between.html
+WAIT FIRST_PAINT 55000
+LOG flex-align-content
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "rectangle 3 is the same."
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "rectangle 3 is the same."
+SHOT returned
+EXIT

@@ -1,0 +1,25 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.iana.org/domains/reserved
+WAIT FIRST_PAINT 45000
+LOG iana-first
+WAIT COMPLETE 85000
+LOG iana-complete
+ASSERT_TEXT "IANA-managed Reserved Domains"
+ASSERT_TEXT "Test IDN top-level domains"
+ASSERT_TEXT "xn--0zwm56d"
+JUMP "Root Zone Management"
+ASSERT_VISIBLE "Root Zone Management"
+ASSERT_VISIBLE "Files and Downloads"
+ASSERT_VISIBLE "Manage Delegations"
+ASSERT_VISIBLE "Instructions & Guides"
+SHOT iana
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Root Zone Management"
+ASSERT_VISIBLE "Files and Downloads"
+ASSERT_VISIBLE "Manage Delegations"
+ASSERT_VISIBLE "Instructions & Guides"
+SHOT returned
+EXIT

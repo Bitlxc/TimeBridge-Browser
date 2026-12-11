@@ -1,0 +1,20 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://doc.rust-lang.org/std/collections/index.html
+WAIT FIRST_PAINT 50000
+WAIT COMPLETE 75000
+LOG collections
+SHOT initial
+ASSERT_VISIBLE "Sections"
+ASSERT_VISIBLE "Collection types."
+JUMP "It is theoretically possible"
+ASSERT_VISIBLE "It is theoretically possible"
+ASSERT_VISIBLE "unlikely"
+SHOT performance
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "It is theoretically possible"
+ASSERT_VISIBLE "unlikely"
+SHOT returned
+EXIT

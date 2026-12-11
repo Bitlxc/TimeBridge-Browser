@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>本机 CSS 验收</title>
+<style>
+.note { color: #187042; font-weight: bold }
+span.note { color: #15569d }
+#override { color: #943049 !important }
+.gone { display: none }
+.line { display: block }
+.keep { white-space: pre-wrap }
+</style></head><body>
+<h2>网页自己的样式</h2>
+<p class="note">绿色父段 <span>子项也绿</span> <span class="note">这段蓝色</span> <span id="override" style="color:#222">这段暗红</span></p>
+<p>正常字重 <span class="line">这句另起一行</span><span class="gone">不应该读到这句。</span></p>
+<p class="keep">间距：A   B
+    第二行保留缩进</p>
+<p><a href="local-article-next.html" style="color:#15569d">下一页</a></p>
+</body></html>

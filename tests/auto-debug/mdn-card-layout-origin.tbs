@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT mdn-card-failure
+OPEN https://mdn.github.io/css-examples/flexbox/use-cases/cards.html
+WAIT FIRST_PAINT 55000
+LOG mdn-card-layout
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "This card doesn't have much content."
+ASSERT_VISIBLE "This card has a lot more content"
+SHOT cards
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "This card doesn't have much content."
+ASSERT_VISIBLE "This card has a lot more content"
+SHOT returned
+EXIT

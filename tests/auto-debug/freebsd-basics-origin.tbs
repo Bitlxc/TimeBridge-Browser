@@ -1,0 +1,19 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.freebsd.org/en/books/handbook/basics/
+WAIT FIRST_PAINT 55000
+LOG freebsd-first
+WAIT COMPLETE 85000
+LOG freebsd-ready
+ASSERT_TEXT "Chapter 3. FreeBSD Basics"
+JUMP "Table 1. Utilities for Managing User Accounts"
+ASSERT_VISIBLE "adduser(8)"
+ASSERT_VISIBLE "The recommended command-line application for adding new users."
+SHOT command-table
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "adduser(8)"
+ASSERT_VISIBLE "The recommended command-line application for adding new users."
+SHOT returned
+EXIT

@@ -1,0 +1,20 @@
+TBDEBUG 1
+ON_FAILURE_SHOT origin-error
+OPEN https://github.com/htop-dev/htop
+WAIT FIRST_PAINT 55000
+LOG direct-first-paint
+WAIT COMPLETE 90000
+JUMP "Last commit message"
+SCROLL -6
+ASSERT_VISIBLE "Last commit message"
+ASSERT_VISIBLE "Last commit date"
+ASSERT_VISIBLE ".github"
+ASSERT_VISIBLE "About"
+SHOT columns
+OPEN about:blank
+BACK
+WAIT COMPLETE 15000
+ASSERT_VISIBLE ".github"
+ASSERT_VISIBLE "About"
+SHOT after-back
+EXIT

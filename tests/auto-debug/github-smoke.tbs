@@ -1,0 +1,9 @@
+TBDEBUG 1
+OPEN https://github.com/Bitlxc/TimeBridge-AI
+WAIT FIRST_PAINT 45000
+LOG github-first-paint
+SHOT github-first
+WAIT COMPLETE 90000
+LOG github-complete
+SHOT github-complete
+EXIT

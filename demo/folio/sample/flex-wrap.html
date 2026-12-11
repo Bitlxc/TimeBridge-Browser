@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Repository sections</title>
+<style>
+.sections { display:flex; flex-wrap:wrap; width:417px; margin:auto; gap:11px 17px; font-size:16px; line-height:25px }
+.card { flex:0 1 180px; min-width:0 }
+.grow { flex-grow:1 }
+.narrow { width:260px; row-gap:9px }
+.centered { justify-content:center }
+.dense .card { flex-basis:120px }
+.tall { line-height:30px }
+.overpacked { width:560px }
+</style></head><body>
+<header>Repository sections</header>
+<div class="sections">
+<div class="card"><div>Source code</div><div>Three active branches</div></div>
+<div class="card grow"><a href="local-article-next.html">Project documentation</a></div>
+<div class="card"><div>Latest releases</div><div>Version 1.4</div></div>
+<div class="card">Open issues</div>
+<div class="card grow">Contributors</div>
+</div>
+<footer>After wrapped sections</footer>
+<div class="sections narrow centered">
+<div class="card">Narrow repository</div><div class="card">Narrow activity</div>
+</div>
+<div class="sections dense">
+<div class="card">Dense sources</div>
+<div class="card grow"><div>Dense activity</div><div>Builds and tests</div></div>
+<div class="card tall"><div>Dense releases</div><div><a href="local-article-next.html">Release index</a></div></div>
+<div class="card">Dense last row</div>
+</div>
+<div class="sections dense overpacked">
+<div class="card">Overpacked one</div><div class="card">Overpacked two</div><div class="card">Overpacked three</div><div class="card">Overpacked four</div>
+</div>
+<footer>End of Flex wrap sample.</footer></body></html>

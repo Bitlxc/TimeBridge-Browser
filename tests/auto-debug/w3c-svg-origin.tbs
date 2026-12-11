@@ -1,0 +1,12 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/Icons/w3c_home.svg
+WAIT FIRST_PAINT 55000
+LOG w3c-svg-first
+WAIT COMPLETE 70000
+SHOT w3c-svg
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT

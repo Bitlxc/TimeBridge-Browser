@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.sqlite.org/c3ref/funclist.html
+WAIT FIRST_PAINT 50000
+WAIT COMPLETE 75000
+LOG sqlite-c-api-ready
+JUMP "sqlite3_aggregate_context"
+ASSERT_VISIBLE "sqlite3_aggregate_context"
+ASSERT_VISIBLE "sqlite3_open_v2"
+SHOT api-index
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "sqlite3_aggregate_context"
+ASSERT_VISIBLE "sqlite3_open_v2"
+SHOT returned
+EXIT

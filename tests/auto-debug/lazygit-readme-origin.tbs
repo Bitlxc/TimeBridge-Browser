@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://github.com/jesseduffield/lazygit
+WAIT FIRST_PAINT 55000
+LOG readme-first
+WAIT COMPLETE 85000
+JUMP "A simple terminal UI for git commands"
+SCROLL -12
+ASSERT_TEXT "A simple terminal UI for git commands"
+SHOT readme
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_TEXT "A simple terminal UI for git commands"
+SHOT returned
+EXIT

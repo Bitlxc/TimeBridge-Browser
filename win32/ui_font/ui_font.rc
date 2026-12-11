@@ -1,0 +1,5 @@
+#include "resource.h"
+IDR_UI_FONT RCDATA "win32/ui_font/reader-font.ttf"
+
+TB_IMAGE_NOTICES RCDATA "third_party/IMAGE-NOTICES.txt"
+TB_EMOJI_LICENSE RCDATA "win32/ui_font/OFL-Emoji.txt"

@@ -1,0 +1,12 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://wpt.live/css/css-grid/grid-definition/grid-auto-fit-implicit-and-spanning-001.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 30000
+LOG wpt-implicit-and-spanning-tracks
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+SHOT returned
+EXIT

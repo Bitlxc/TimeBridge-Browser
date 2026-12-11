@@ -1,0 +1,4 @@
+REGEDIT4
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run]
+"TimeBridgeAutoRunner"="C:\\TBDBG\\TBAGENT.EXE"

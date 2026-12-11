@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Repository reading sample</title>
+<link rel="stylesheet" href="selector-flow.css"></head><body>
+<header>Project file index</header>
+<section class="repo">
+  <div hidden data-features="docs files" data-role="REPO-files">Hidden marker</div>
+  <!-- A comment is not a sibling element. -->
+  <p class="record" data-file="README.MD"><a href="local-article-next.html">Adjacent readme</a></p>
+  <p class="record" data-file="NOTES.MD">Not adjacent</p>
+  <div>Project folders</div>
+  <p class="record" data-path="/tree/DOCS/guide.txt">Later docs entry</p>
+  <section><p class="record" data-path="/tree/DOCS/nested.txt">Nested stays flush</p></section>
+</section>
+<section class="repo"><p class="record" data-path="/tree/docs/other.txt">Other repo stays flush</p></section>
+</body></html>

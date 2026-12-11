@@ -1,0 +1,12 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/WAI/content-images/wai-aria-practices/images/index-3.svg
+WAIT FIRST_PAINT 45000
+WAIT COMPLETE 70000
+LOG wai-svg-label-3
+SHOT first
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Native multicol boundary checks</title>
+<style>
+.catalogue { width: 520px; columns: 3; column-gap: normal; font-size: 16px; }
+.catalogue ol, .catalogue ul { margin: 0; padding: 0; list-style: none; }
+ol.catalogue { padding: 0 0 0 12px; }
+.nested-columns ol { columns: 2; }
+</style></head><body>
+<h1>Native multicol boundary checks</h1>
+<div class="catalogue"><ol>
+<li>Three one</li><li>Three two</li><li>Three three</li>
+<li>Three four</li><li>Three five</li></ol></div>
+<p>After three tracks</p>
+<ol class="catalogue"><li>Pad one</li><li>Pad two</li><li>Pad three</li></ol>
+<div class="catalogue"><ol>
+<li>Long first entry with a long label that cannot fit a narrow track</li>
+<li>Long second entry</li><li>Long third entry</li></ol></div>
+<div class="catalogue"><ol>
+<li>Nested first entry<ul><li>Child of first entry</li></ul></li>
+<li>Nested second entry</li><li>Nested third entry</li></ol></div>
+<div class="catalogue nested-columns"><ol>
+<li>Fragmented first entry</li><li>Fragmented second entry</li><li>Fragmented third entry</li></ol></div>
+</body></html>

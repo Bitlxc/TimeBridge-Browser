@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://github.com/jesseduffield/lazygit
+WAIT FIRST_PAINT 55000
+LOG columns-first
+WAIT COMPLETE 85000
+JUMP "Last commit message"
+SCROLL -6
+ASSERT_VISIBLE "README.md"
+ASSERT_VISIBLE "About"
+SHOT columns
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "README.md"
+ASSERT_VISIBLE "About"
+SHOT returned
+EXIT

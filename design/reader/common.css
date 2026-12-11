@@ -1,0 +1,12 @@
+/* TimeBridge reading CSS subset: margins are blank reader lines, not screen pixels. */
+h1 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:32px; }
+h2 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:27px; }
+h3 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:24px; }
+h4 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:22px; }
+h5 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:20px; }
+h6 { display:block; margin-block-start:1lh; margin-block-end:1lh; font-size:18px; }
+p,blockquote,figcaption,dl,ul,ol,table { display:block; margin-block-end:1lh; }
+div,section,figure,dt,dd,tr,br { display:block; }
+li { display:list-item; }
+pre { display:block; white-space:pre; margin-block-end:1lh; }
+nav,aside,footer,form,button,script,style,template,noscript,iframe,head { display:none; }

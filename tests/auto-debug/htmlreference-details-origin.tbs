@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT htmlreference-failure
+OPEN https://htmlreference.io/element/details/
+WAIT COMPLETE 70000
+ASSERT_TEXT "[+] Read more"
+JUMP "[+] Read more"
+CLICK_TEXT "[+] Read more"
+WAIT COMPLETE 30000
+ASSERT_ABSENT "[+] Read more"
+ASSERT_VISIBLE "[-] Read more"
+SHOT opened
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_ABSENT "[+] Read more"
+ASSERT_VISIBLE "[-] Read more"
+SHOT returned
+EXIT

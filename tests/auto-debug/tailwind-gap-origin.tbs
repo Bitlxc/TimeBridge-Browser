@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://tailwindcss.com/docs/gap
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 75000
+LOG tailwind-gap-resources
+ASSERT_TEXT "Utilities for controlling gutters between grid and flexbox items."
+JUMP "Basic example"
+ASSERT_VISIBLE "Basic example"
+SHOT section
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Basic example"
+SHOT returned
+EXIT

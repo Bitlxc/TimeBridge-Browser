@@ -1,0 +1,10 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.python.org/3/library/shlex.html
+WAIT FIRST_PAINT 50000
+LOG shlex-first
+ASSERT_VISIBLE "Simple lexical analysis"
+WAIT COMPLETE 20000
+ASSERT_VISIBLE "Table of Contents"
+SHOT first
+EXIT

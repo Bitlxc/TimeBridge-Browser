@@ -1,0 +1,32 @@
+TBDEBUG 1
+ON_FAILURE_SHOT failure
+OPEN https://pkg.go.dev/
+WAIT COMPLETE 35000
+ASSERT_TEXT "Frequently asked questions"
+JUMP "Search packages or symbols"
+CLICK_TEXT "Search packages or symbols"
+QUERY_ACCEPT "std/strings"
+WAIT COMPLETE 35000
+ASSERT_TEXT "Package strings implements simple functions"
+JUMP "Package strings implements simple functions"
+SHOT strings
+BACK
+WAIT COMPLETE 35000
+ASSERT_TEXT "Frequently asked questions"
+JUMP "Search packages or symbols"
+CLICK_TEXT "Search packages or symbols"
+QUERY_CANCEL
+JUMP "Search for a package, for example"
+SCROLL -6
+CLICK_TEXT "Search packages or symbols"
+QUERY_ACCEPT "std/strconv"
+WAIT COMPLETE 35000
+ASSERT_TEXT "Package strconv implements conversions"
+JUMP "Package strconv implements conversions"
+SHOT strconv
+BACK
+WAIT COMPLETE 35000
+ASSERT_TEXT "Frequently asked questions"
+CLICK_TEXT "Search packages or symbols"
+QUERY_CANCEL
+EXIT

@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/TR/mediaqueries-5/
+WAIT FIRST_PAINT 55000
+LOG w3c-first
+WAIT COMPLETE 75000
+ASSERT_TEXT "Media Queries Level 5"
+JUMP "Abstract"
+ASSERT_VISIBLE "Abstract"
+SHOT abstract
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Abstract"
+SHOT returned
+EXIT

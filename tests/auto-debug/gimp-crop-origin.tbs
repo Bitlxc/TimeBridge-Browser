@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.gimp.org/3.0/en/gimp-tool-crop.html
+WAIT FIRST_PAINT 55000
+LOG gimp-first
+WAIT COMPLETE 85000
+LOG gimp-complete
+ASSERT_TEXT "The Crop Tool is used to crop or clip an image"
+JUMP "An image on a big canvas"
+SCROLL -6
+ASSERT_VISIBLE "An image on a big canvas"
+SHOT gimp-crop
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "An image on a big canvas"
+SHOT returned
+EXIT

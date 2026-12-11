@@ -1,0 +1,11 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://unicode.org/consortium/images/aac-some-sponsors.gif
+WAIT COMPLETE 55000
+LOG gif-origin
+SHOT animation-first
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT

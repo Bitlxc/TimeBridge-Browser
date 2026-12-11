@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT mdn-card-rows-failure
+OPEN https://mdn.github.io/css-examples/css-cookbook/card--download.html
+WAIT FIRST_PAINT 55000
+LOG mdn-card-rows
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "The idea of reaching the North Pole"
+ASSERT_VISIBLE "Short content."
+SHOT cards
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "The idea of reaching the North Pole"
+ASSERT_VISIBLE "Short content."
+SHOT returned
+EXIT

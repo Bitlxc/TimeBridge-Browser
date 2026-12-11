@@ -1,0 +1,21 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.python.org/3/library/argparse.html
+WAIT FIRST_PAINT 50000
+LOG argparse-first
+ASSERT_VISIBLE "Parser for command-line options"
+WAIT COMPLETE 45000
+ASSERT_VISIBLE "Table of Contents"
+SHOT first
+SCROLL 8
+SHOT before
+CLICK_TEXT "The add_argument() method"
+WAIT COMPLETE 15000
+ASSERT_VISIBLE "Define how a single command-line argument should be parsed."
+SHOT section
+BACK
+WAIT COMPLETE 15000
+SHOT returned
+SCROLL -8
+ASSERT_VISIBLE "Table of Contents"
+EXIT

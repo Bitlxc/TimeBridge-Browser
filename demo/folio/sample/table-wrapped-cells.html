@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>File table with wrapped cells</title>
+<style>
+.inventory { width: 560px; margin-left: 38px; }
+.inventory thead { font-size: 12px; }
+.inventory tbody { font-size: 17px; }
+.inventory .inner { display: flex; }
+.inventory .meta { max-width: 240px; font-size: 14px; }
+@media (max-width: 759px) { .wide { display: none; } }
+@media (min-width: 760px) { .compact { display: none; } }
+</style>
+<h1>File table with wrapped cells</h1>
+<table class="inventory">
+  <thead><tr><th class="compact" colspan="2">Compact name</th><th class="wide"><div>Name</div></th><th class="wide"><div>Last activity</div></th><th><div>Date</div></th></tr></thead>
+  <tbody>
+    <tr><td class="compact" colspan="2">Compact alpha</td><td class="wide"><div class="inner"><div><a href="table-wrapped-target.html">alpha.c</a></div></div></td><td class="wide"><div class="meta">&nbsp;</div></td><td><div>&nbsp;</div></td></tr>
+    <tr><td class="compact" colspan="2">Compact beta</td><td class="wide"><div class="inner"><div>beta.c</div></div><div></div></td><td class="wide"><div class="meta">Update tests</div></td><td><div>Nov 30</div></td></tr>
+    <tr><td class="compact" colspan="2">Compact gamma</td><td class="wide"><div class="inner"><div>gamma.c</div></div></td><td class="wide"><div class="meta">Add sample</div></td><td><div>Nov 29</div></td></tr>
+  </tbody>
+</table>
+<table style="width: 440px">
+  <tr><td><div>First block</div><div>Second block</div></td><td>Other cell</td></tr>
+  <tr><td>Explicit<br>line break</td><td>Other line</td></tr>
+  <tr><td>Trailing blanks</td><td><div>&#160;</div></td><td></td></tr>
+  <tr><td>Middle blank</td><td>&nbsp;</td><td>Last cell</td></tr>
+</table>
+<p>End of wrapped table sample.</p>

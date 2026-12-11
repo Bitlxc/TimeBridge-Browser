@@ -1,0 +1,31 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://gridbyexample.com/examples/code/example14/
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 30000
+JUMP "In our urban and suburban"
+ASSERT_VISIBLE "In our urban and suburban"
+JUMP "How wonderfully patient"
+ASSERT_VISIBLE "How wonderfully patient"
+JUMP "A slight rustle"
+ASSERT_VISIBLE "A slight rustle"
+JUMP "Advert!"
+ASSERT_VISIBLE "Advert!"
+JUMP "Another lovely advert!"
+ASSERT_VISIBLE "Another lovely advert!"
+SHOT placement
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+SHOT returned
+JUMP "In our urban and suburban"
+ASSERT_VISIBLE "In our urban and suburban"
+JUMP "How wonderfully patient"
+ASSERT_VISIBLE "How wonderfully patient"
+JUMP "A slight rustle"
+ASSERT_VISIBLE "A slight rustle"
+JUMP "Advert!"
+ASSERT_VISIBLE "Advert!"
+JUMP "Another lovely advert!"
+ASSERT_VISIBLE "Another lovely advert!"
+EXIT

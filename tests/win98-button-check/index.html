@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TimeBridge button check</title>
+<style>
+body { color: #263746; }
+.actions { display: flex; justify-content: center; gap: 16px; }
+.action {
+  color: #263746;
+  background-color: #DCE8F0;
+  border-color: #70899A;
+  border-width: 1px;
+  border-radius: 8px;
+  padding: 3px 12px;
+}
+.narrow { width: 120px; }
+</style>
+</head>
+<body>
+<h2>Button box check</h2>
+<p>Expected: three centered links with a pale blue fill and a thin rounded border.</p>
+<div class="actions">
+  <a class="action" href="alpha.html">Alpha</a>
+  <a class="action" href="library.html">Library</a>
+  <a class="action" href="notebook.html">Notebook</a>
+</div>
+<p>Click a button's left or right padding, then use Back. Clicking the blank gap must not navigate.</p>
+<p>Narrow container fallback:</p>
+<div class="actions narrow">
+  <a href="alpha.html">Alpha</a>
+  <a href="library.html">Library</a>
+  <a href="notebook.html">Notebook</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+TBDEBUG 1
+ON_FAILURE_SHOT failure
+OPEN https://www.w3.org/Graphics/PNG/inline-alpha.html
+WAIT COMPLETE 90000
+ASSERT_TEXT "Alpha channel support"
+LOG w3c-alpha-origin
+SHOT alpha
+EXIT

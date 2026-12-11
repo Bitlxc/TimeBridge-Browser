@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://picocss.com/examples
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 75000
+LOG pico-examples-resources
+JUMP "A pure HTML example, without dependencies."
+ASSERT_VISIBLE "A pure HTML example, without dependencies."
+ASSERT_VISIBLE "A class-less example, without dependencies."
+SHOT section
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "A pure HTML example, without dependencies."
+ASSERT_VISIBLE "A class-less example, without dependencies."
+SHOT returned
+EXIT

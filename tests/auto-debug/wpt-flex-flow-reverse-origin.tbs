@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT wpt-flex-flow-reverse-failure
+OPEN https://wpt.live/css/css-flexbox/flex-flow-003.html
+WAIT FIRST_PAINT 55000
+LOG wpt-flex-flow-reverse
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "filled green square"
+ASSERT_VISIBLE "from left to right"
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "filled green square"
+ASSERT_VISIBLE "from left to right"
+SHOT returned
+EXIT

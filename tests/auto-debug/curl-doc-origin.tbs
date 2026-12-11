@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://curl.se/docs/httpscripting.html
+WAIT FIRST_PAINT 55000
+LOG curl-first
+WAIT COMPLETE 65000
+ASSERT_TEXT "The Art Of Scripting HTTP Requests Using curl"
+ASSERT_TEXT "See the Protocol"
+JUMP "Other redirects"
+ASSERT_VISIBLE "Other redirects"
+SHOT article
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Other redirects"
+SHOT returned
+EXIT

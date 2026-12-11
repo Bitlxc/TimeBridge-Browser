@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.mediawiki.org/wiki/Help:Images
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 85000
+LOG mediawiki-images
+JUMP "Horizontal alignment"
+ASSERT_VISIBLE "Horizontal alignment"
+SHOT horizontal
+JUMP "specify horizontal alignment as: right"
+ASSERT_VISIBLE "specify horizontal alignment as: right"
+SHOT example
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "specify horizontal alignment as: right"
+SHOT returned
+EXIT

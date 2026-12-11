@@ -1,0 +1,5 @@
+[
+ {"name":"ruan","hosts":["www.ruanyifeng.com","ruanyifeng.com"],"path":"/blog/","roots":["#main-content",".entry-content","article"],"titles":["#page-title",".entry-title"],"hide":["#comments","#related-entries",".asset-footer"]},
+ {"name":"wiki","hosts":["zh.wikipedia.org"],"path":"/wiki/","roots":["#mw-content-text"],"titles":["#firstHeading"],"hide":[".mw-editsection",".navbox",".metadata",".noprint"]},
+ {"name":"mdn","hosts":["developer.mozilla.org"],"path":"/zh-CN/docs/","roots":["main"],"titles":[],"hide":[".translation-banner",".article-footer",".content-sectioning",".reference-layout__toc"]}
+]

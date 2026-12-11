@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Repository overview</title>
+<style>
+.wrap { display:flex; flex-wrap:wrap; width:440px; margin:auto; font-size:16px; line-height:25px }
+.full { flex:0 1 100%; min-width:0 }
+.lanes { display:flex; flex-wrap:wrap; gap:6px 13px }
+.grid { display:grid; grid-template-columns:251px 130px; column-gap:13px }
+.main { width:251px; min-width:0 }
+.aside { width:130px; min-width:0 }
+.grow-wrapper { flex:1 1 0; width:100%; min-width:1px; order:var(--only-order) }
+.ordered { --only-order:7; }
+.first { order:var(--first, -2) }
+.last { order:2 }
+.limited { max-width:320px }
+.narrow { width:320px }
+</style></head><body>
+<div class="wrap"><div class="full lanes">
+<div class="main"><div>Source directory</div><div>Tags and branches</div></div>
+<div class="aside"><a href="local-article-next.html">Project overview</a></div>
+</div></div>
+<div class="wrap">
+<div class="full">Repository heading</div><div class="full lanes">
+<div class="main">Current revision</div><div class="aside">Revision details</div>
+</div></div>
+<div class="wrap narrow"><div class="full lanes">
+<div class="main">Narrow directory</div><div class="aside">Narrow overview</div>
+</div></div>
+<div class="wrap"><div class="full lanes limited">
+<div class="main">Limited directory</div><div class="aside">Limited overview</div>
+</div></div>
+<div class="wrap"><div class="full grid">
+<div>Grid directory</div><div>Grid overview</div>
+</div></div>
+<div class="wrap ordered"><div class="full lanes"><div class="grow-wrapper">
+<div style="width:100%"><div style="width:100%"><div style="width:100%"><div style="width:100%"><div style="width:100%"><div style="width:100%"><div style="width:100%"><div style="width:100%"><div class="lanes"><div class="main first">Chained directory</div><div class="aside last">Chained overview</div></div></div></div></div></div></div></div></div></div>
+<div class="lanes"><div class="main last">Source order first</div><div class="aside first">Source order second</div></div>
+</div></div></div>
+<div class="wrap ordered"><div class="full lanes"><div class="grow-wrapper limited">
+<div class="lanes"><div class="main">Capped chain directory</div><div class="aside">Capped chain overview</div></div>
+</div></div></div>
+<footer>End of full row sample.</footer>
+</body></html>

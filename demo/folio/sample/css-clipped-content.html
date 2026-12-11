@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Clipped visual content</title>
+<link rel="stylesheet" href="css-clipped-content.css">
+<main>
+  <div>Before clipped content</div>
+  <div class="field-name"><h2>Accessibility heading</h2><a href="not-a-page.html">Clipped link</a><img src="not-an-image.png" alt="Clipped image"></div>
+  <div class="legacy">Legacy clipped note</div>
+  <div style="clip-path:inset(50%)">In-flow clipped note</div>
+  <div>After clipped content</div>
+  <div class="field-name open">Visible override</div>
+  <div class="field-name round">Round clip remains readable</div>
+  <div class="field-name" style="clip-path:circle(-2px)">Invalid circular override</div>
+  <div style="clip-path:inset(50%) padding-box">Clipped padding box</div>
+  <div style="clip:rect(0,0,0,0)">Legacy static note</div>
+  <div style="clip-path:inset(10%)">Partial clip remains readable</div>
+  <div><a href="table-wrapped-target.html">Open released document</a></div>
+</main>

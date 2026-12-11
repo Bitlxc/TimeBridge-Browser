@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 A：极简效率型 (Chrome-like)</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #FFFFFF;
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* 顶部栏 - 单行标签+工具栏 */
+        .top-bar {
+            height: 40px;
+            background: #F8F9FA;
+            border-bottom: 1px solid #DADCE0;
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* 标签区域 */
+        .tabs-area {
+            flex: 1;
+            display: flex;
+            padding-left: 8px;
+            overflow: hidden;
+        }
+
+        .tab {
+            height: 40px;
+            min-width: 180px;
+            max-width: 240px;
+            flex: 1;
+            background: #E8EAED;
+            border-radius: 8px 8px 0 0;
+            margin-right: 2px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.15s;
+        }
+
+        .tab:hover {
+            background: #DEE1E6;
+        }
+
+        .tab.active {
+            background: #FFFFFF;
+        }
+
+        .tab-favicon {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-radius: 2px;
+            background: #5F6368;
+        }
+
+        .tab-title {
+            flex: 1;
+            font-size: 13px;
+            color: #202124;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            margin-left: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #5F6368;
+            opacity: 0;
+            transition: opacity 0.15s, background 0.15s;
+        }
+
+        .tab:hover .tab-close {
+            opacity: 1;
+        }
+
+        .tab-close:hover {
+            background: #DADCE0;
+        }
+
+        .new-tab-btn {
+            width: 32px;
+            height: 32px;
+            margin: 4px 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #5F6368;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .new-tab-btn:hover {
+            background: #E8EAED;
+        }
+
+        /* 窗口控制 */
+        .window-controls {
+            display: flex;
+            padding-right: 4px;
+        }
+
+        .window-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            color: #5F6368;
+            transition: background 0.15s;
+        }
+
+        .window-btn:hover {
+            background: #E8EAED;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            height: 48px;
+            background: #FFFFFF;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #5F6368;
+            font-size: 18px;
+            transition: background 0.15s;
+        }
+
+        .nav-btn:hover {
+            background: #F1F3F4;
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* 地址栏 */
+        .address-bar {
+            flex: 1;
+            height: 36px;
+            background: #F1F3F4;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+            transition: background 0.15s;
+        }
+
+        .address-bar:hover {
+            background: #E8EAED;
+        }
+
+        .address-bar:focus-within {
+            background: #FFFFFF;
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+        }
+
+        .security-icon {
+            width: 16px;
+            height: 16px;
+            color: #5F6368;
+        }
+
+        .address-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #202124;
+            outline: none;
+        }
+
+        .menu-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #5F6368;
+            font-size: 20px;
+            transition: background 0.15s;
+        }
+
+        .menu-btn:hover {
+            background: #F1F3F4;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            height: 680px;
+            background: #FFFFFF;
+            overflow-y: auto;
+        }
+
+        .page-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 24px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #202124;
+        }
+
+        .page-content h1 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: #202124;
+        }
+
+        .page-content p {
+            margin-bottom: 16px;
+            color: #5F6368;
+        }
+
+        /* 资源指示器（隐藏式，悬停显示） */
+        .resource-indicator {
+            position: fixed;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 11px;
+            color: #5F6368;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        body:hover .resource-indicator {
+            opacity: 1;
+        }
+
+        .resource-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .resource-bar:last-child {
+            margin-bottom: 0;
+        }
+
+        .resource-label {
+            width: 40px;
+            font-weight: 500;
+        }
+
+        .resource-meter {
+            width: 80px;
+            height: 4px;
+            background: #E8EAED;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .resource-fill {
+            height: 100%;
+            background: #1A73E8;
+            transition: width 0.3s;
+        }
+
+        .resource-fill.warning {
+            background: #F9AB00;
+        }
+
+        .resource-fill.critical {
+            background: #EA4335;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <div class="top-bar">
+        <div class="tabs-area">
+            <div class="tab active">
+                <div class="tab-favicon"></div>
+                <div class="tab-title">TimeBridge - Reading Demo</div>
+                <div class="tab-close">×</div>
+            </div>
+            <div class="tab">
+                <div class="tab-favicon"></div>
+                <div class="tab-title">GitHub Documentation</div>
+                <div class="tab-close">×</div>
+            </div>
+            <div class="tab">
+                <div class="tab-favicon"></div>
+                <div class="tab-title">New Tab</div>
+                <div class="tab-close">×</div>
+            </div>
+        </div>
+        <div class="new-tab-btn">+</div>
+        <div class="window-controls">
+            <div class="window-btn">─</div>
+            <div class="window-btn">□</div>
+            <div class="window-btn">×</div>
+        </div>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <div class="nav-btn">←</div>
+        <div class="nav-btn">→</div>
+        <div class="nav-btn">↻</div>
+        <div class="address-bar">
+            <div class="security-icon">🔒</div>
+            <input type="text" class="address-input" value="https://github.com/readme" readonly>
+        </div>
+        <div class="menu-btn">⋮</div>
+    </div>
+
+    <!-- 内容区域 -->
+    <div class="content-area">
+        <div class="page-content">
+            <h1>TimeBridge Browser</h1>
+            <p>A lightweight browser engine designed for vintage hardware. This design demonstrates a modern, Chrome-inspired interface optimized for 1024×768 displays with minimal resource overhead.</p>
+            <p>Key features: Single-line tab bar, integrated address bar, clean typography, and hidden resource indicators that appear on hover.</p>
+            <p>Perfect for focused reading on constrained systems. The UI stays out of your way, maximizing content space while providing all essential browser controls.</p>
+        </div>
+    </div>
+
+    <!-- 资源指示器 -->
+    <div class="resource-indicator">
+        <div class="resource-bar">
+            <span class="resource-label">RAM</span>
+            <div class="resource-meter">
+                <div class="resource-fill" style="width: 68%;"></div>
+            </div>
+            <span>68%</span>
+        </div>
+        <div class="resource-bar">
+            <span class="resource-label">Cache</span>
+            <div class="resource-meter">
+                <div class="resource-fill" style="width: 45%;"></div>
+            </div>
+            <span>45%</span>
+        </div>
+    </div>
+</body>
+</html>

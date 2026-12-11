@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Nested repository lanes</title>
+<style>
+.shell{display:flex;width:501px;margin:auto;gap:20px;font-size:16px;line-height:25px}
+.main{width:300px}.aside{width:181px}
+.inner{display:grid;width:80%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.complex{grid-template-columns:repeat(3,1fr)}
+.outer-grid{display:grid;grid-template-columns:1fr 181px}
+.inner-flex{display:flex;gap:9px}.inner-flex-item{width:90px}
+</style></head><body>
+<header>Nested repository lanes</header>
+<div class="shell"><main class="main"><div>Before the grid</div><div class="inner">
+<div><a href="local-article-next.html">Nested notes</a><div>Another note</div></div><div>Nested files</div></div>
+<div>Main continuation</div></main><aside class="aside">Aside starts<div>Aside second</div></aside></div>
+<footer>After lanes</footer>
+<div class="shell"><main class="main">Left reference</main><aside class="aside"><div class="inner">
+<div>Log</div><div>Files</div></div><div>Right continuation</div></aside></div>
+<footer>After right grid</footer>
+<div class="shell"><main class="main"><div class="inner complex"><div>Fallback first</div><div>Fallback second</div></div></main>
+<aside class="aside">Outer aside intact</aside></div>
+<div class="shell outer-grid"><main><div class="inner-flex"><div class="inner-flex-item">Builds</div><div class="inner-flex-item">Tests</div></div></main>
+<aside>Grid aside</aside></div>
+<footer>End of nested repository lanes.</footer>
+</body></html>

@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/Style/Examples/007/figures.en.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 85000
+LOG figure-origin
+JUMP "Figures & captions"
+ASSERT_VISIBLE "Scale model of the Eiffel tower"
+ASSERT_VISIBLE "HTML5 introduced an element"
+SHOT figure
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Scale model of the Eiffel tower"
+ASSERT_VISIBLE "HTML5 introduced an element"
+SHOT returned
+EXIT

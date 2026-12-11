@@ -1,0 +1,22 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://daisyui.com/components/card/
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 75000
+LOG pricing-card-resources
+ASSERT_TEXT "High-resolution image generation"
+JUMP "Pricing Card"
+ASSERT_VISIBLE "Pricing Card"
+ASSERT_VISIBLE "Most Popular"
+ASSERT_VISIBLE "Premium"
+ASSERT_VISIBLE "$29/mo"
+SHOT section
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Pricing Card"
+ASSERT_VISIBLE "Most Popular"
+ASSERT_VISIBLE "Premium"
+ASSERT_VISIBLE "$29/mo"
+SHOT returned
+EXIT

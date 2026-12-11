@@ -1,0 +1,6 @@
+:root { font-size: 1.125rem; color: #274c65; }
+html > body > main { margin-left: 36px; }
+h1 { font-size: 1.7778rem; font-weight: 650; }
+h2 { font-size: .7778em; }
+.warning { color: #9b3b4c; }
+.warning div { display: none; }

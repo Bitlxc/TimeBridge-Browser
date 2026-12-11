@@ -1,0 +1,13 @@
+TBDEBUG 1
+ON_FAILURE_SHOT nested-media-failure
+OPEN https://mdn.github.io/css-examples/css-cookbook/media-objects--download.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 30000
+LOG nested-media
+SCROLL 80
+SHOT bottom
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+SHOT returned
+EXIT

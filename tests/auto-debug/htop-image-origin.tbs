@@ -1,0 +1,11 @@
+TBDEBUG 1
+ON_FAILURE_SHOT failure
+OPEN https://github.com/htop-dev/htop
+WAIT FIRST_PAINT 55000
+LOG origin-first
+WAIT COMPLETE 90000
+JUMP "Screenshot of htop"
+SCROLL -5
+ASSERT_VISIBLE "Screenshot of htop"
+SHOT readme
+EXIT

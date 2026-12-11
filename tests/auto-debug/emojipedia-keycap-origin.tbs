@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://emojipedia.org/keycap-number-sign
+WAIT FIRST_PAINT 55000
+LOG keycap-first
+WAIT COMPLETE 85000
+LOG keycap-complete
+JUMP "Keycap Number Sign Emoji Meaning"
+ASSERT_VISIBLE "Keycap Number Sign Emoji Meaning"
+SHOT keycap
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Keycap Number Sign Emoji Meaning"
+SHOT returned
+EXIT

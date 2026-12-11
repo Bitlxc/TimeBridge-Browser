@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://github.com/libexpat/libexpat/pull/1271
+WAIT FIRST_PAINT 55000
+LOG pr-first
+WAIT COMPLETE 85000
+ASSERT_TEXT "Cover completeness of file"
+ASSERT_TEXT "CC @lazka"
+JUMP "CC @lazka"
+ASSERT_VISIBLE "CC @lazka"
+SHOT pull-request
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "CC @lazka"
+SHOT returned
+EXIT

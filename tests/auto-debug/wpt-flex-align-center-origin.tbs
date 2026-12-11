@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT flex-align-center-failure
+OPEN https://wpt.live/css/css-flexbox/align-content_center.html
+WAIT FIRST_PAINT 55000
+LOG flex-align-center
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "middle left of red rectangle."
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "middle left of red rectangle."
+SHOT returned
+EXIT

@@ -1,0 +1,22 @@
+<!doctype html>
+<html style="font-size:24px">
+<meta charset="utf-8">
+<style>
+:root { --figure-height: @ROOT_HEIGHT@; }
+.root-figure { width:auto; height:var(--figure-height); }
+.local-figure { width:@LOCAL_WIDTH@; }
+.cap-figure { width:80%; max-width:@CAP_WIDTH@; }
+</style>
+<body>
+<h1>Relative image geometry</h1>
+<section style="width:148px;font-size:12px">
+  <div>Root height</div>
+  <img class="root-figure" src="/root.png" width="140" height="19" alt="Root replacement">
+  <div>Inline ancestor width</div>
+  <a href="/target" style="font-size:28px"><img class="local-figure" src="/inline.png" alt="Inline replacement"></a>
+  <div>Root based cap</div>
+  <img class="cap-figure" src="/cap.png" alt="Cap replacement">
+  <img src="/zero.png" style="width:@ZERO_WIDTH@" width="30" alt="Zero fallback marker">
+  <div><a href="/target">Open target</a></div>
+</section>
+</body></html>

@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://curl.se/docs/httpscripting.html
+WAIT FIRST_PAINT 55000
+LOG curl-header-first
+WAIT COMPLETE 70000
+ASSERT_TEXT "The Art Of Scripting HTTP Requests Using curl"
+ASSERT_VISIBLE "Project overview"
+SHOT curl-header
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_TEXT "The Art Of Scripting HTTP Requests Using curl"
+ASSERT_VISIBLE "Project overview"
+SHOT returned
+EXIT

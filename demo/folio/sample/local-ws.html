@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>实时比分</title></head><body>
+<h1>实时比分</h1><p id="score">等待比分</p><p id="status">本机脚本未启动</p>
+<p>在比分台输入新的比分，本页只更新比分文字。</p>
+<script>
+var score = document.getElementById('score');
+var statusLine = document.getElementById('status');
+if (typeof WebSocket !== 'function') {
+    statusLine.textContent = '本客户端没有 WebSocket 接口';
+} else {
+    try {
+        var stream = new WebSocket('/scores');
+        statusLine.textContent = '脚本已启动，等待握手';
+        stream.onopen = function () { statusLine.textContent = '已连接'; };
+        stream.onmessage = function (event) {
+            var data = JSON.parse(event.data);
+            score.textContent = data.home + ' : ' + data.away;
+        };
+        var failed = false;
+        stream.onerror = function () { failed = true; statusLine.textContent = '连接失败'; };
+        stream.onclose = function () {
+            if (!failed) statusLine.textContent = '已断开，请刷新重连';
+        };
+    } catch (e) {
+        statusLine.textContent = '本机未能创建连接';
+    }
+}
+</script></body></html>

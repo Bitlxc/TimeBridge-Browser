@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://github.com/Bitlxc/TimeBridge-AI
+WAIT FIRST_PAINT 55000
+LOG readme-first
+WAIT COMPLETE 85000
+ASSERT_TEXT "TimeBridge-AI"
+JUMP "Windows 95 / 98 / Me"
+ASSERT_VISIBLE "Windows 95 / 98 / Me"
+SHOT readme
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Windows 95 / 98 / Me"
+SHOT returned
+EXIT

@@ -1,0 +1,6 @@
+main { font-size:16px; line-height:24px; }
+:root { --label-clip: rect(0 0 0 0); }
+.field-name { position:absolute; width:1px; height:1px; clip-path:var(--label-clip); }
+.field-name.open { position:static; width:auto; height:auto; clip-path:none; }
+.field-name.round { position:static; width:auto; height:auto; clip-path:circle(45%) border-box; }
+.legacy { position:fixed; clip:rect(1px,1px,1px,1px); }

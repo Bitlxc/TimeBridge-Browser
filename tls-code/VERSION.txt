@@ -1,0 +1,9 @@
+TimeBridge-AI TLS bundle
+mbedTLS submodule commit : 0bebf8b8c7f07abe3571ded48a11aa907a1ffb20
+mbedTLS tag              : v3.6.6
+C library                : library/ (+ headers in include/)
+TLS version              : 1.2 only (min = max = TLS 1.2)
+Verification             : MBEDTLS_SSL_VERIFY_REQUIRED, hostname checked
+Entropy                  : CryptGenRandom (strong), tick/counter pool (weak)
+CA bundle                : embedded in src/cacert_data.h, plus optional cacert.pem
+Build                    : MinGW-w64 i686 16.1.0, -m32 -static

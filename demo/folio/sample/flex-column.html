@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Repository release list</title>
+<style>
+:root {--column-gutter:17px;--item-spacing:11px;--sidebar-min:110px;--viewport-inset:804px;--sidebar-cap:calc(100vw - var(--viewport-inset));--heading-size:16px}
+.layout {display:flex;width:501px;margin:auto;gap:var(--column-gutter);font-size:var(--heading-size);line-height:25px}
+.content {flex:1 1 0;min-width:0;display:flex;flex-direction:column;row-gap:var(--item-spacing)}
+.activity {--viewport-inset:999px;width:clamp(var(--sidebar-min), calc(25% + 34.75px), var(--sidebar-cap))}
+.section {--item-spacing:7px;display:flex;flex-direction:column;gap:var(--item-spacing)}
+.offset {width:75%;margin-left:9px}
+.hidden {display:none}
+.stacked {display:flex;flex-direction:column;row-gap:8px;width:501px;margin:auto;font-size:16px;line-height:25px}
+</style>
+<header>Release list</header>
+<div class="layout">
+  <main class="content">
+    <div>Repository source</div>
+    <div class="hidden">Hidden job</div>
+    <div class="section">
+      <div class="offset"><a href="local-article-next.html">Open release notes</a></div>
+      <div class="offset">Change history</div>
+    </div>
+    <div>Build results</div>
+  </main>
+  <aside class="activity"><div>Current milestone</div><div>Open issues</div></aside>
+</div>
+<footer>End of repository</footer>
+<div class="stacked" style="--item-spacing:8px;row-gap:var(--item-spacing)"><div>Archive entry</div><div>Archive details</div></div>
+<footer>End of Flex column sample</footer>

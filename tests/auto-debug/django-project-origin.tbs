@@ -1,0 +1,22 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.djangoproject.com/en/5.2/intro/tutorial01/
+WAIT FIRST_PAINT 55000
+LOG django-first
+WAIT COMPLETE 85000
+LOG django-complete
+ASSERT_TEXT "Writing your first Django app, part 1"
+JUMP "PostHog"
+SCROLL -4
+SHOT django-posthog-image
+JUMP "Support Django!"
+SHOT django-heart-image
+JUMP "Creating a project"
+ASSERT_VISIBLE "Creating a project"
+SHOT django-project
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Creating a project"
+SHOT returned
+EXIT

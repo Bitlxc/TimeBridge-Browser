@@ -1,0 +1,15 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.libpng.org/pub/png/pngsuite.html
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 85000
+LOG png-suite
+JUMP "Basic PNG image types"
+ASSERT_VISIBLE "Basic PNG image types"
+SHOT samples
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Basic PNG image types"
+SHOT returned
+EXIT

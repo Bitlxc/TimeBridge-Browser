@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方案 G：粉绿自然型（点线面）</title>
+    <style>
+        :root {
+            color-scheme: light;
+            /* 粉绿配色 - 清新自然 */
+            --point-pink: #D4A5A5;         /* 灰粉点 - 温柔强调 */
+            --point-pink-deep: #B88989;    /* 深灰粉 - 激活状态 */
+            --point-green: #9BB899;        /* 灰绿点 - 自然平衡 */
+            --point-green-deep: #7A9B77;   /* 深灰绿 - 成功/安全 */
+            --line: #E8E5E3;               /* 暖灰线 - 柔和分隔 */
+            --line-active: #8B7E77;        /* 深棕灰 - 激活 */
+            --surface-bg: #FDFCFB;         /* 暖白面 - 主背景 */
+            --surface-fg: #F7F5F3;         /* 米灰面 - 次要区域 */
+            --surface-hover: #F1EDE9;      /* 浅棕灰 - 悬停 */
+            --text: #3D3935;               /* 深棕灰 - 主文字 */
+            --text-dim: #9A918A;           /* 灰棕 - 次要文字 */
+            --accent-amber: #C9B299;       /* 灰琥珀 - 警告 */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--surface-bg);
+            width: 1024px;
+            height: 768px;
+            overflow: hidden;
+        }
+
+        /* === 顶部区域（面 + 线） === */
+        .top-surface {
+            height: 48px;
+            background: var(--surface-bg);
+            border-bottom: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+        }
+
+        /* Logo - 粉绿点组合 */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point-pink);
+            border-radius: 50%;
+        }
+
+        .dot:nth-child(1) {
+            background: var(--point-pink);
+        }
+
+        .dot:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            background: var(--point-green);
+        }
+
+        .dot:nth-child(3) {
+            background: var(--point-pink);
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 1px;
+        }
+
+        /* 导航 - 线性按钮 */
+        .nav-line {
+            display: flex;
+            gap: 1px;
+            background: var(--line);
+            padding: 1px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 32px;
+            background: var(--surface-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--text);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-hover);
+        }
+
+        .nav-btn:active {
+            background: var(--point-green);
+            color: var(--surface-bg);
+        }
+
+        /* 地址栏 - 线框 + 面 */
+        .address-surface {
+            flex: 1;
+            height: 36px;
+            background: var(--surface-bg);
+            border: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+            transition: border-color 0.25s;
+        }
+
+        .address-surface:hover {
+            border-color: #D5CFC9;
+        }
+
+        .address-surface:focus-within {
+            border-color: var(--point-green-deep);
+        }
+
+        .security-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--point-green-deep);
+            border-radius: 50%;
+        }
+
+        .address-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: var(--text);
+            outline: none;
+        }
+
+        /* 操作点 - 粉绿交替 */
+        .action-dots {
+            display: flex;
+            gap: 16px;
+        }
+
+        .action-dot {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .action-dot::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            transition: all 0.25s;
+        }
+
+        .action-dot:nth-child(1):hover::before {
+            background: var(--point-pink-deep);
+            width: 10px;
+            height: 10px;
+        }
+
+        .action-dot:nth-child(2):hover::before {
+            background: var(--point-green-deep);
+            width: 10px;
+            height: 10px;
+        }
+
+        .action-dot:nth-child(3):hover::before {
+            background: var(--point-pink-deep);
+            width: 10px;
+            height: 10px;
+        }
+
+        /* === 标签栏（线性分割） === */
+        .tab-line {
+            height: 40px;
+            background: var(--surface-fg);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: stretch;
+            padding: 0 20px;
+        }
+
+        .tab {
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 10px;
+            position: relative;
+            cursor: pointer;
+            border-right: 1px solid var(--line);
+            transition: background 0.2s;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: transparent;
+            transition: background 0.25s;
+        }
+
+        .tab:hover {
+            background: var(--surface-hover);
+        }
+
+        .tab:hover::after {
+            background: #C5BBB3;
+        }
+
+        .tab.active {
+            background: var(--surface-bg);
+        }
+
+        .tab.active::after {
+            background: var(--point-pink-deep);
+        }
+
+        .tab:nth-child(2).active::after {
+            background: var(--point-green-deep);
+        }
+
+        .tab:nth-child(3).active::after {
+            background: var(--point-pink-deep);
+        }
+
+        .tab-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.25s;
+        }
+
+        .tab.active .tab-dot {
+            background: var(--point-pink-deep);
+            width: 8px;
+            height: 8px;
+        }
+
+        .tab:nth-child(2).active .tab-dot {
+            background: var(--point-green-deep);
+        }
+
+        .tab-title {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .tab-close::before,
+        .tab-close::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 2px;
+            background: var(--text-dim);
+            transition: background 0.2s;
+        }
+
+        .tab-close::before {
+            transform: rotate(45deg);
+        }
+
+        .tab-close::after {
+            transform: rotate(-45deg);
+        }
+
+        .tab:hover .tab-close {
+            opacity: 1;
+        }
+
+        .tab-close:hover::before,
+        .tab-close:hover::after {
+            background: var(--point-pink-deep);
+        }
+
+        .tab-new {
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .tab-new:hover {
+            background: var(--surface-hover);
+        }
+
+        .tab-new::before,
+        .tab-new::after {
+            content: '';
+            position: absolute;
+            background: var(--text-dim);
+            transition: background 0.2s;
+        }
+
+        .tab-new::before {
+            width: 12px;
+            height: 2px;
+        }
+
+        .tab-new::after {
+            width: 2px;
+            height: 12px;
+        }
+
+        .tab-new:hover::before,
+        .tab-new:hover::after {
+            background: var(--point-green-deep);
+        }
+
+        /* === 内容区域（主面） === */
+        .content-surface {
+            height: 680px;
+            background: var(--surface-bg);
+            overflow-y: auto;
+        }
+
+        .content-wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 56px 32px;
+        }
+
+        /* 内容标题装饰 - 粉绿点交替 */
+        .title-decoration {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .title-line {
+            width: 48px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--point-pink) 0%, var(--point-green) 100%);
+        }
+
+        .title-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .title-dots .dot:nth-child(1) {
+            width: 8px;
+            height: 8px;
+            background: var(--point-pink);
+        }
+
+        .title-dots .dot:nth-child(2) {
+            width: 8px;
+            height: 8px;
+            background: var(--point-green);
+        }
+
+        .title-dots .dot:nth-child(3) {
+            width: 8px;
+            height: 8px;
+            background: var(--point-pink);
+        }
+
+        .content-wrapper h1 {
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .content-wrapper p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .content-wrapper h2 {
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--text);
+            margin: 48px 0 20px;
+            padding-left: 16px;
+            border-left: 3px solid var(--point-green);
+        }
+
+        .content-wrapper h3 {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text);
+            margin: 36px 0 16px;
+            padding-left: 16px;
+            border-left: 3px solid var(--point-pink);
+        }
+
+        /* 引用块 - 粉色面 */
+        .quote-surface {
+            background: linear-gradient(135deg, #FBF8F7 0%, #F9F6F4 100%);
+            border-left: 4px solid var(--point-pink);
+            padding: 20px 24px;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .quote-surface::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 8px;
+            height: 8px;
+            background: var(--point-pink);
+            border-radius: 50%;
+        }
+
+        .quote-surface p {
+            margin-left: 20px;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        /* 提示块 - 绿色面 */
+        .tip-surface {
+            background: linear-gradient(135deg, #F8FBF8 0%, #F5F9F5 100%);
+            border-left: 4px solid var(--point-green);
+            padding: 20px 24px;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .tip-surface::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            width: 8px;
+            height: 8px;
+            background: var(--point-green);
+            border-radius: 50%;
+        }
+
+        .tip-surface p {
+            margin-left: 20px;
+            color: var(--text-dim);
+        }
+
+        /* === 滚动条（线） === */
+        .content-surface::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .content-surface::-webkit-scrollbar-track {
+            background: var(--surface-bg);
+            border-left: 1px solid var(--line);
+        }
+
+        .content-surface::-webkit-scrollbar-thumb {
+            background: var(--line);
+            border: 3px solid var(--surface-bg);
+            transition: background 0.2s;
+        }
+
+        .content-surface::-webkit-scrollbar-thumb:hover {
+            background: var(--point-pink);
+        }
+
+        /* === 浮动控制面板（粉绿点交替） === */
+        .floating-panel {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--line);
+            padding: 2px;
+        }
+
+        .panel-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--surface-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .panel-btn:hover {
+            background: var(--surface-hover);
+        }
+
+        .panel-btn::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--text-dim);
+            border-radius: 50%;
+            transition: all 0.25s;
+        }
+
+        .panel-btn:nth-child(1):hover::before {
+            background: var(--point-pink-deep);
+            width: 12px;
+            height: 12px;
+        }
+
+        .panel-btn:nth-child(2):hover::before {
+            background: var(--point-green-deep);
+            width: 12px;
+            height: 12px;
+        }
+
+        .panel-btn:nth-child(3):hover::before {
+            background: var(--point-pink-deep);
+            width: 12px;
+            height: 12px;
+        }
+
+        /* 加载指示器 - 粉绿点交替动画 */
+        .loading-dots {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            gap: 8px;
+        }
+
+        .loading-dots.active {
+            display: flex;
+        }
+
+        .loading-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: loadingPulse 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) {
+            background: var(--point-pink);
+            animation-delay: -0.32s;
+        }
+
+        .loading-dot:nth-child(2) {
+            background: var(--point-green);
+            animation-delay: -0.16s;
+        }
+
+        .loading-dot:nth-child(3) {
+            background: var(--point-pink);
+        }
+
+        @keyframes loadingPulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* === 状态栏（线 + 点） === */
+        .status-line {
+            height: 32px;
+            background: var(--surface-fg);
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 24px;
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--point-green-deep);
+            border-radius: 50%;
+        }
+
+        .status-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--line);
+        }
+
+        /* 资源条 - 粉绿渐变 */
+        .resource-bars {
+            display: flex;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .resource-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resource-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-track {
+            width: 48px;
+            height: 2px;
+            background: var(--line);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .resource-fill.ram {
+            background: var(--point-pink);
+        }
+
+        .resource-fill.cpu {
+            background: var(--point-green);
+        }
+
+        .resource-fill.cache {
+            background: var(--point-pink);
+        }
+
+        .resource-fill.warning {
+            background: var(--accent-amber);
+        }
+
+        .content-wrapper ul {
+            margin: 20px 0 20px 24px;
+            color: var(--text);
+        }
+
+        .content-wrapper li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .content-wrapper strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .content-wrapper code {
+            background: var(--surface-fg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            color: var(--point-pink-deep);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部面 -->
+    <div class="top-surface">
+        <!-- Logo - 粉绿点组合 -->
+        <div class="logo">
+            <div class="logo-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="logo-text">TIMEBRIDGE</div>
+        </div>
+
+        <!-- 导航线 -->
+        <div class="nav-line">
+            <div class="nav-btn">←</div>
+            <div class="nav-btn">→</div>
+            <div class="nav-btn">↻</div>
+        </div>
+
+        <!-- 地址面 -->
+        <div class="address-surface">
+            <div class="security-dot"></div>
+            <input type="text" class="address-input" value="https://timebridge.local/pink-green-harmony" readonly>
+        </div>
+
+        <!-- 操作点 -->
+        <div class="action-dots">
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+            <div class="action-dot"></div>
+        </div>
+    </div>
+
+    <!-- 标签线 -->
+    <div class="tab-line">
+        <div class="tab active">
+            <div class="tab-dot"></div>
+            <div class="tab-title">粉绿和谐美学</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab">
+            <div class="tab-dot"></div>
+            <div class="tab-title">自然配色研究</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab">
+            <div class="tab-dot"></div>
+            <div class="tab-title">互补色平衡</div>
+            <div class="tab-close"></div>
+        </div>
+        <div class="tab-new"></div>
+    </div>
+
+    <!-- 内容面 -->
+    <div class="content-surface">
+        <div class="content-wrapper">
+            <div class="title-decoration">
+                <div class="title-line"></div>
+                <div class="title-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <h1>粉绿自然：温柔与生机的点线面</h1>
+
+            <p>粉色与绿色是自然界中最和谐的配色之一——春日的樱花与新叶、晨曦的天空与草地、玫瑰与藤蔓。这个方案将自然的配色语言转译为几何界面。</p>
+
+            <h2>配色灵感</h2>
+
+            <p>这套配色不是鲜艳的粉红和翠绿，而是降低饱和度后的<strong>灰粉</strong>和<strong>灰绿</strong>——就像水彩画里稀释过的颜料，柔和而优雅。</p>
+
+            <div class="quote-surface">
+                <p>"粉色代表温柔、关怀、包容；绿色代表生机、平衡、成长。两者结合，是自然最本真的状态。"</p>
+            </div>
+
+            <h2>色彩角色</h2>
+
+            <h3>粉色系 — 温柔强调</h3>
+
+            <ul>
+                <li><code>#D4A5A5</code> 灰粉 — Logo 点、装饰线、第一标签激活色</li>
+                <li><code>#B88989</code> 深灰粉 — 悬停反馈、关闭按钮</li>
+                <li>用于"温暖"的交互：书签、收藏、个性化</li>
+            </ul>
+
+            <h3>绿色系 — 自然平衡</h3>
+
+            <ul>
+                <li><code>#9BB899</code> 灰绿 — Logo 中心点、第二标签激活色</li>
+                <li><code>#7A9B77</code> 深灰绿 — 安全标识、成功状态、地址栏 focus</li>
+                <li>用于"生长"的场景：加载、进度、数据更新</li>
+            </ul>
+
+            <div class="tip-surface">
+                <p>粉绿交替使用，避免单一主色过于突出。Logo 是粉-绿-粉，标签激活色交替变化，浮动按钮也是粉绿粉。这种节奏感营造视觉韵律。</p>
+            </div>
+
+            <h2>互补色理论</h2>
+
+            <p>粉色和绿色在色轮上接近互补关系（红-绿互补，粉是浅红）。互补色并置会产生视觉振动，但降低饱和度后，这种振动变成了<strong>和谐共鸣</strong>。</p>
+
+            <p>在界面中：</p>
+            <ul>
+                <li>粉色用于"人"的元素（用户操作、个性化）</li>
+                <li>绿色用于"系统"的元素（状态、进度、反馈）</li>
+                <li>两者平衡，不让任何一方过于主导</li>
+            </ul>
+
+            <h2>自然参照</h2>
+
+            <p><strong>春日樱花季</strong> — 粉色花瓣飘落在绿色草地上<br>
+            <strong>晨曦时分</strong> — 粉橙色天空映衬着深绿树冠<br>
+            <strong>玫瑰园</strong> — 粉色花朵与绿色茎叶的经典组合<br>
+            <strong>桃花源</strong> — 中国山水画中的粉墙、绿瓦、青山</p>
+
+            <h2>情感表达</h2>
+
+            <p>这套配色传达的情绪是：</p>
+            <ul>
+                <li><strong>温柔</strong>（粉色）+ <strong>安心</strong>（绿色）</li>
+                <li><strong>亲和</strong>（粉色）+ <strong>稳定</strong>（绿色）</li>
+                <li><strong>关怀</strong>（粉色）+ <strong>生长</strong>（绿色）</li>
+            </ul>
+
+            <p>适合阅读类、笔记类、个人知识管理类应用——需要用户长时间停留、感到舒适的场景。</p>
+
+            <h2>技术实现</h2>
+
+            <p>几何元素保持不变：</p>
+            <ul>
+                <li>点：粉绿交替，6/8/10px 三级尺寸</li>
+                <li>线：暖灰色 <code>#E8E5E3</code>，激活时用深棕灰</li>
+                <li>面：暖白色 <code>#FDFCFB</code>，微黄调营造温暖感</li>
+            </ul>
+
+            <p>标签激活线颜色交替：第一个标签粉色底线，第二个绿色，第三个粉色……营造视觉节奏。</p>
+
+            <h2>适用场景</h2>
+
+            <p>这套配色不是中性的、通用的——它有明确的情感倾向。适合：</p>
+            <ul>
+                <li>女性用户占比较高的应用</li>
+                <li>创意、设计、艺术类工具</li>
+                <li>个人笔记、日记、知识库</li>
+                <li>需要营造"温暖"、"友好"氛围的产品</li>
+            </ul>
+
+            <p>如果目标用户是技术极客或企业用户，淡雅灰蓝方案可能更合适。但如果是面向普通用户的阅读工具，粉绿配色会更有亲和力。</p>
+        </div>
+    </div>
+
+    <!-- 浮动面板 -->
+    <div class="floating-panel">
+        <div class="panel-btn" title="回到顶部"></div>
+        <div class="panel-btn" title="书签"></div>
+        <div class="panel-btn" title="分享"></div>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-dots">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+    </div>
+
+    <!-- 状态线 -->
+    <div class="status-line">
+        <div class="status-item">
+            <div class="status-dot"></div>
+            <span>READY</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>4,520 chars · 148ms</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+            <span>PIII 933MHz · Win98 SE</span>
+        </div>
+
+        <div class="resource-bars">
+            <div class="resource-bar">
+                <span class="resource-label">RAM</span>
+                <div class="resource-track">
+                    <div class="resource-fill ram" style="width: 64%;"></div>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <span class="resource-label">CPU</span>
+                <div class="resource-track">
+                    <div class="resource-fill cpu" style="width: 38%;"></div>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <span class="resource-label">CACHE</span>
+                <div class="resource-track">
+                    <div class="resource-fill cache" style="width: 52%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

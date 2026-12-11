@@ -1,0 +1,8 @@
+.repo > [data-role^="repo-" i][data-features~="docs"] + .record[data-file$=".md" i] {
+  margin-left:48px;
+  color:#216491;
+}
+.repo > [data-role^="repo-" i][data-features~="docs"] ~ .record[data-path*="/docs/" i] {
+  margin-left:72px;
+  color:#85412d;
+}

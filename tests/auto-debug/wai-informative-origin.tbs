@@ -1,0 +1,19 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/WAI/tutorials/images/informative/
+WAIT FIRST_PAINT 45000
+LOG wai-first
+WAIT COMPLETE 85000
+LOG wai-complete
+ASSERT_TEXT "Informative Images"
+ASSERT_TEXT "Off-duty guide dogs often wear a bell"
+JUMP "Off-duty guide dogs often wear a bell"
+SCROLL -4
+ASSERT_VISIBLE "Off-duty guide dogs often wear a bell"
+SHOT wai-image
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Off-duty guide dogs often wear a bell"
+SHOT returned
+EXIT

@@ -1,0 +1,18 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.python.org/3.14/library/turtle.html
+WAIT FIRST_PAINT 55000
+LOG turtle-first
+WAIT COMPLETE 85000
+LOG turtle-complete
+ASSERT_TEXT "Imagine a robotic turtle starting"
+JUMP "Imagine a robotic turtle starting"
+SCROLL -6
+ASSERT_VISIBLE "Imagine a robotic turtle starting"
+SHOT turtle-star
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Imagine a robotic turtle starting"
+SHOT returned
+EXIT

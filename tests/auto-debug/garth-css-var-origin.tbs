@@ -1,0 +1,15 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.garth.cz/css-reference/var/
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 75000
+LOG garth-css-var-resources
+JUMP "A unitless number in a custom property"
+ASSERT_VISIBLE "A unitless number in a custom property"
+SHOT section
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "A unitless number in a custom property"
+SHOT returned
+EXIT

@@ -1,0 +1,17 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://www.w3.org/WAI/ARIA/apg/
+WAIT FIRST_PAINT 55000
+WAIT COMPLETE 75000
+LOG apg-widget-card-resources
+ASSERT_ABSENT "A menagerie of widgets."
+ASSERT_TEXT "Use ARIA Landmarks"
+JUMP "Design Patterns and Examples"
+ASSERT_VISIBLE "Design Patterns and Examples"
+SHOT section
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+ASSERT_VISIBLE "Design Patterns and Examples"
+SHOT returned
+EXIT

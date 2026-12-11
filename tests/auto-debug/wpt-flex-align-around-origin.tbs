@@ -1,0 +1,16 @@
+TBDEBUG 1
+ON_FAILURE_SHOT flex-align-around-failure
+OPEN https://wpt.live/css/css-flexbox/align-content_space-around.html
+WAIT FIRST_PAINT 55000
+LOG flex-align-around
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "half the size"
+SHOT initial
+OPEN about:blank
+BACK
+WAIT COMPLETE 30000
+ASSERT_VISIBLE "Test passes if:"
+ASSERT_TEXT "half the size"
+SHOT returned
+EXIT

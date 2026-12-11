@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+.outer { background-color:#123451; width:500px; margin-left:32px; padding:0 16px; }
+.inner { background-color:#e8cc96; width:230px; margin:19px 0 17px 28px; padding:0 12px; }
+.pair { display:flex; gap:24px; width:560px; margin-left:32px; }
+.first { width:210px; background-color:#173d31; }
+.second { flex:1; min-width:0; background-color:#66344d; }
+</style>
+<h1>Outside heading</h1>
+<section class="outer">
+  <div>Dark surface heading</div>
+  <img src="/mark.png" width="40" height="20" alt="First matte fallback">
+  <section class="inner">
+    <div>Light card heading</div>
+    <img src="/mark.png" width="40" height="20" alt="Second matte fallback">
+    <div>Light card end</div>
+  </section>
+  <div>Dark surface ending</div>
+</section>
+<div>Outside sibling</div>
+<!--REPEATED-->
+<div>Second sample marker</div>
+<div class="pair">
+  <section class="first"><div>Left card text</div><div><a href="/after">Left card ends</a></div></section>
+  <section class="second"><div>Right card text</div></section>
+</div>
+<p>Outside both cards</p>

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>外链 CSS 与后代</title>
+<style>.inside {color:#333} .outside {color:#755421}</style>
+<link rel="stylesheet" href="external-scope.css" media="screen and (min-width: 1024px)">
+<link rel="stylesheet" href="wrong-viewport.css" media="(max-width: 1023px)">
+<style>@media print, screen and (width: 1024px) { .wrong-viewport { display: none } }</style>
+<style>.order {color:#ad2529}</style>
+<link rel="stylesheet" href="./external-scope.css#again">
+<style>.last {color:#943049}</style></head><body>
+<h2>同源样式表</h2>
+<p class="wrong-viewport">1024 px 下不应显示此句。</p>
+<section class="guide"><div><p><a class="inside" href="local-article-next.html">区域内链接</a></p></div></section>
+<p><a class="outside" href="local-article-next.html">区域外链接</a></p>
+<p><span class="order">重复外链胜出</span> · <span class="last">末尾内嵌胜出</span></p>
+</body></html>

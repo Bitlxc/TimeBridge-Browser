@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>本机赛况回放</title></head>
+<body><h1>球场记录</h1><p>两队正在热身。</p><p id="score">等待开球</p><p id="phase"></p>
+<p>十五分钟，主队在右路获得任意球。</p><p>二十七分钟，客队换上了新的前锋。</p><p>半场休息，双方准备交换场地。</p>
+<script>
+var score = document.getElementById('score');
+var phase = document.querySelector('#phase');
+var frames = ['1 : 0', '1 : 0', '10 : 2', '2 : 2'];
+var tick = 0;
+function update() {
+    score.textContent = frames[tick % frames.length];
+    phase.textContent = '回放 ' + (tick + 1);
+    tick++;
+}
+update();
+setInterval(update, 1500);
+</script></body></html>

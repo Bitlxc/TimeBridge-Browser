@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="128" viewBox="0 0 192 128">
+  <g data-name="Four arc flags on rotated ellipses" fill="#185588">
+    <path d="M15 33 A18 10 28 00 34 26Z"/>
+    <path d="M61 33 A18 10 28 01 80 26Z"/>
+    <path d="M109 33 A18 10 28 10 128 26Z"/>
+    <path d="M155 33 A18 10 28 11 174 26Z"/>
+  </g>
+  <g fill="#ab471e">
+    <path d="M12 96 a1 1 0 01 38 0 1 1 0 01-38 0Z"/>
+    <path d="M12 120 A0 1 90 1 0 50 120 A9 7 13 1 1 50 120 V125H12Z"/>
+  </g>
+  <defs><clipPath id="circle"><path d="M69 88a18 18 0 01 36 0 18 18 0 01-36 0Z"/></clipPath></defs>
+  <rect x="68" y="78" width="38" height="30" fill="#37874e" clip-path="url(#circle)"/>
+  <path d="M120 84 A16 26 60 1 0 154 79 Z" fill="#ac3677" stroke="#ac3677" stroke-width="2" stroke-linejoin="round"/>
+</svg>

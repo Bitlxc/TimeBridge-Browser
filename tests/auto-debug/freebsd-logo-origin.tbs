@@ -1,0 +1,12 @@
+TBDEBUG 1
+ON_FAILURE_SHOT unavailable
+OPEN https://docs.freebsd.org/images/FreeBSD-monochromatic.svg
+WAIT FIRST_PAINT 45000
+WAIT COMPLETE 70000
+LOG freebsd-logo-ready
+SHOT freebsd-logo
+OPEN about:blank
+BACK
+WAIT COMPLETE 35000
+SHOT returned
+EXIT
